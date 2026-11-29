@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#060606">
+  <meta name="author" content="Manohar Joshi Karumanchi">
+  <meta name="description" content="Explore Design Verification Theory by Principia Press: RTL verification, SystemVerilog testbench fundamentals, assertions, randomization, functional coverage and introduction to UVM.">
+  <link rel="canonical" href="https://richy5joshi.github.io/principia-press/dv-theory.html">
+  <title>Design Verification Theory | Principia Press</title>
+  <style>
+    :root{color-scheme:dark;--black:#060606;--panel:#10100e;--muted:#bcb9b0;--gold:#d4af37;--soft:#f5d98b;--edge:#4c3915}
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;color:#f9f5eb;background:var(--black);font-family:"Times New Roman",Georgia,serif;line-height:1.65;overflow-x:hidden}
+    a{color:inherit}
+    ::selection{background:#b48937;color:#080808}
+    .site-header{position:sticky;top:0;z-index:100;padding:12px max(5vw,18px);display:flex;align-items:center;justify-content:space-between;gap:20px;border-bottom:1px solid #4f3b18;background:rgba(5,5,5,.93);backdrop-filter:blur(16px)}
+    .brand{display:inline-flex;gap:12px;align-items:center;text-decoration:none;white-space:nowrap}
+    .brand img{height:58px;width:58px;object-fit:contain}
+    .brand span{font-size:clamp(23px,2.8vw,33px);line-height:1.1;font-weight:bold;background:linear-gradient(110deg,#c89b3c,#f5d98b,#fff8d9,#d5a846);-webkit-background-clip:text;background-clip:text;color:transparent}
+    .topnav{display:flex;gap:clamp(12px,3vw,36px);align-items:center;flex-wrap:wrap}
+    .topnav a{text-decoration:none;font:600 14px/1.3 Arial,sans-serif;color:#f1ead8;padding:10px 0;transition:color .2s}
+    .topnav a:hover,.topnav a[aria-current="page"]{color:var(--soft)}
+    .wrap{max-width:1250px;width:90%;margin:auto}
+    .hero{position:relative;isolation:isolate;overflow:hidden;padding:85px 0 90px;background:radial-gradient(ellipse 800px 480px at 86% 35%,rgba(139,94,18,.17),transparent 73%),linear-gradient(140deg,#050505,#0b0a08 70%,#151008)}
+    .hero:before{content:"";position:absolute;inset:0;opacity:.28;z-index:-1;pointer-events:none;background-image:linear-gradient(rgba(244,209,118,.075) 1px, transparent 1px),linear-gradient(90deg,rgba(244,209,118,.075) 1px, transparent 1px);background-size:38px 38px;mask-image:linear-gradient(90deg,transparent,black)}
+    .crumb{font:600 12px Arial,sans-serif;letter-spacing:.5px;color:#aba28c;margin-bottom:34px}
+    .crumb a{color:var(--soft);text-decoration:none}
+    .crumb span{padding:0 8px;color:#8f7845}
+    .hero-grid{display:grid;grid-template-columns:minmax(250px,385px) minmax(0,1fr);gap:clamp(35px,7vw,95px);align-items:center}
+    .cover-wrap{padding:14px;border:1px solid #826026;background:#0b0a08;box-shadow:0 24px 70px rgba(0,0,0,.65),0 0 50px rgba(199,157,58,.075);transform:rotate(-1deg);transition:transform .35s}
+    .cover-wrap:hover{transform:rotate(0deg) translateY(-5px)}
+    .cover-frame{position:relative;aspect-ratio:3/4;display:flex;align-items:center;justify-content:center;background:radial-gradient(ellipse at 35% 25%,#251b09,#090909 68%);border:1px solid #3e2e12;overflow:hidden}
+    .cover-frame img{max-height:100%;width:100%;height:100%;object-fit:contain;position:relative;z-index:2}
+    .cover-placeholder{position:absolute;z-index:0;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:24px;flex-direction:column;gap:16px;color:#cda956}
+    .cover-placeholder b{display:block;font-size:clamp(26px,3.2vw,43px);line-height:1.1;max-width:270px}
+    .cover-placeholder small{font:600 12px Arial,sans-serif;letter-spacing:2px}
+    .eyebrow{font:700 12px Arial,sans-serif;letter-spacing:3px;text-transform:uppercase;color:#d5ad53;margin:0 0 21px}
+    h1{font-weight:700;font-size:clamp(45px,5.2vw,78px);line-height:1.08;letter-spacing:-1.8px;margin:0 0 25px;max-width:850px}
+    h1 em{font-style:normal;background:linear-gradient(100deg,#c19037,#ffe5a1,#d6aa55);color:transparent;background-clip:text;-webkit-background-clip:text}
+    .intro{font-size:clamp(18px,2vw,22px);color:#d0cac0;max-width:650px;margin:0 0 24px}
+    .byline{color:#a9a399;font-size:16px;margin-bottom:25px}.byline strong{color:#f2d487;font-weight:400}
+    .facts{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:28px}
+    .facts span{padding:9px 13px;border:1px solid #59431b;color:#e7dcc2;background:rgba(28,20,8,.7);font:600 12px Arial,sans-serif}
+    .actions{display:flex;flex-wrap:wrap;gap:13px;align-items:center}
+    .btn{min-height:52px;display:inline-flex;justify-content:center;align-items:center;gap:9px;text-decoration:none;padding:14px 24px;border:1px solid #a98538;border-radius:5px;transition:transform .2s ease,box-shadow .2s ease,background .2s;font:700 14px Arial,sans-serif;letter-spacing:.2px}
+    .btn:hover{transform:translateY(-2px)}
+    .btn:focus-visible,nav a:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #fff;outline-offset:3px}
+    .btn-buy{color:#151006;background:linear-gradient(100deg,#c79537,#f6dc94 52%,#cca047);box-shadow:0 7px 28px rgba(208,157,58,.18)}
+    .btn-buy:hover{background:#ffe9b1;box-shadow:0 10px 34px rgba(208,157,58,.3)}
+    .btn-outline{color:#f4d992;background:rgba(8,8,8,.6)}.btn-outline:hover{background:#211707}
+    .section{padding:80px 0;border-bottom:1px solid rgba(214,174,82,.15)}
+    .section-heading{max-width:780px;margin-bottom:30px}
+    .overline{color:#c8a14b;text-transform:uppercase;font:700 12px Arial,sans-serif;letter-spacing:2.5px;margin:0 0 14px}
+    h2{font-size:clamp(32px,4vw,47px);line-height:1.14;margin:0 0 17px}
+    .section-heading p:not(.overline),.body-copy{color:#beb9af;font-size:18px;line-height:1.82;max-width:880px}
+    .topics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+    .topic{background:linear-gradient(155deg,#14120e,#0b0b0a);border:1px solid #413318;padding:27px 23px;min-height:220px;transition:transform .25s,border-color .25s}
+    .topic:hover{transform:translateY(-4px);border-color:#b18739}
+    .topic .index{font:700 12px Arial,sans-serif;letter-spacing:1px;color:#ba9143}
+    .topic h3{font-size:25px;margin:23px 0 10px;color:#f5dc9b;line-height:1.25}
+    .topic p{margin:0;color:#aaa59d;line-height:1.65;font-size:16px}
+    .outline{display:grid;grid-template-columns:1fr 1fr;gap:15px;align-items:start}
+    .outline details{border:1px solid #46371b;background:#100e0b}
+    .outline details[open]{border-color:#a27d33}
+    .outline summary{cursor:pointer;list-style:none;padding:22px;display:flex;gap:14px;align-items:center;color:#f3ddaa;font-size:19px;font-weight:bold}
+    .outline summary::-webkit-details-marker{display:none}
+    .outline summary::after{content:"+";margin-left:auto;color:#dbb258;font:normal 23px Arial}
+    .outline details[open] summary::after{content:"−"}
+    .outline summary span{color:#bfa370;font:700 12px Arial}
+    .outline details p{padding:0 22px 22px;color:#beb8ac;margin:0;font-size:16px;line-height:1.7}
+    .audience{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
+    .audience div{padding:19px 23px;background:#100f0e;border-left:2px solid #c7a14e;color:#e0d7c5}
+    .cta{margin:80px 0 90px;border:1px solid #997332;background:radial-gradient(circle at 100% 0%,#30220b,#0c0b08 58%);padding:clamp(30px,5vw,60px);display:flex;justify-content:space-between;align-items:center;gap:30px}
+    .cta h2{font-size:clamp(30px,3.6vw,44px);max-width:670px;margin:0 0 11px}
+    .cta p{color:#beb6a8;margin:0;max-width:650px}
+    footer{border-top:1px solid #392e17;padding:33px 0 40px;font:13px Arial,sans-serif;color:#9e978a}
+    .footer-flex{display:flex;justify-content:space-between;gap:20px;align-items:center;flex-wrap:wrap}
+    .footer-links{display:flex;flex-wrap:wrap;gap:16px}.footer-links a{text-decoration:none;color:#c6bca7}.footer-links a:hover{color:#f5d98b}
+    @media(max-width:950px){.hero-grid{grid-template-columns:minmax(220px,330px) minmax(0,1fr);gap:32px}.topics{grid-template-columns:repeat(2,minmax(0,1fr))}.cta{flex-direction:column;align-items:flex-start}}
+    @media(max-width:720px){.site-header{flex-direction:column;align-items:stretch;padding:12px 5%}.brand img{height:47px;width:47px}.topnav{gap:23px}.topnav a{font-size:13px}.hero{padding:45px 0 60px}.hero-grid{grid-template-columns:1fr}.cover-wrap{max-width:340px;margin:auto;transform:none}.intro{font-size:18px}.topics,.outline,.audience{grid-template-columns:1fr}.section{padding:60px 0}.cta{margin:60px 0;padding:28px}.actions .btn{flex:1;white-space:nowrap}}
+    @media(max-width:390px){.actions{flex-direction:column;align-items:stretch}.btn{width:100%}}
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important;animation:none!important}}
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a href="index.html" class="brand" aria-label="Principia Press home">
+      <img src="./PP_black Backgrund.png" alt="Principia Press logo" width="58" height="58">
+      <span>Principia Press</span>
+    </a>
+    <nav class="topnav" aria-label="Primary navigation">
+      <a href="index.html">Home</a>
+      <a href="ebooks.html" aria-current="page">E-Books</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="wrap">
+        <div class="crumb"><a href="ebooks.html">E-Books</a><span>›</span>Design Verification Theory</div>
+        <div class="hero-grid">
+          <div class="cover-wrap">
+            <div class="cover-frame">
+              <span class="cover-placeholder"><small>PRINCIPIA PRESS</small><b>DESIGN VERIFICATION THEORY</b><small>TECHNICAL PUBLICATION</small></span>
+              <img src="./dv_theory.png" alt="Design Verification Theory e-book cover" onerror="this.style.display='none'">
+            </div>
+          </div>
+          <div class="hero-content">
+            <p class="eyebrow">Electronics / VLSI / Verification</p>
+            <h1>Design Verification <em>Theory.</em></h1>
+            <p class="intro">A concept-first learning resource introducing the foundations of digital design verification, structured testbenches and modern verification methodologies.</p>
+            <p class="byline">A Principia Press publication by <strong>Manohar Joshi Karumanchi</strong></p>
+            <div class="facts"><span>Digital e-book</span><span>RTL & SystemVerilog</span><span>Verification fundamentals</span></div>
+            <div class="actions">
+              <a class="btn btn-buy" href="https://payments.cashfree.com/forms/dv-theory" target="_blank" rel="noopener noreferrer">Buy Now <span aria-hidden="true">↗</span></a>
+              <a class="btn btn-outline" href="ebooks.html">← View All E-Books</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="wrap">
+      <section class="section" aria-labelledby="about-book">
+        <p class="overline">Inside this publication</p>
+        <h2 id="about-book">Learn the ideas behind <em style="color:#dfbb69;font-style:normal">verification.</em></h2>
+        <p class="body-copy">RTL design describes how a digital circuit should operate. Design verification checks whether the implemented behavior matches its requirements. This theory-focused guide introduces the language, strategies and tools used to build confidence in digital designs before implementation.</p>
+        <p class="body-copy">It is intended as a starting point for students and early-career engineers exploring functional verification and related VLSI roles.</p>
+      </section>
+
+      <section class="section" aria-labelledby="learn-heading">
+        <div class="section-heading"><p class="overline">Key concepts</p><h2 id="learn-heading">What you'll explore</h2><p>Fundamental concepts that help connect digital design knowledge with verification practice.</p></div>
+        <div class="topics">
+          <div class="topic"><span class="index">01 / FOUNDATION</span><h3>RTL Verification</h3><p>Understand the DUT, testbench, test cases, expected results and simulation flow.</p></div>
+          <div class="topic"><span class="index">02 / LANGUAGE</span><h3>SystemVerilog</h3><p>Explore verification-oriented data types, tasks, functions and reusable testbench concepts.</p></div>
+          <div class="topic"><span class="index">03 / PROPERTIES</span><h3>Assertions</h3><p>Introduction to checking expected temporal and functional behavior using SVA concepts.</p></div>
+          <div class="topic"><span class="index">04 / STIMULUS</span><h3>Randomization</h3><p>Learn why constraints and varied inputs matter when testing complex behaviors.</p></div>
+          <div class="topic"><span class="index">05 / MEASUREMENT</span><h3>Coverage</h3><p>Discover how functional coverage can help measure verification progress.</p></div>
+          <div class="topic"><span class="index">06 / METHODOLOGY</span><h3>UVM Basics</h3><p>Introduction to reusable, layered verification components and environments.</p></div>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="path-heading">
+        <div class="section-heading"><p class="overline">Suggested learning path</p><h2 id="path-heading">From first principles to verification flow</h2><p>Expand a topic to explore the ideas and skills covered in a strong verification learning path.</p></div>
+        <div class="outline">
+          <details open><summary><span>01</span>Verification Fundamentals</summary><p>RTL versus verification, stimulus, monitors, scoreboards, waveforms, directed tests and self-checking approaches.</p></details>
+          <details><summary><span>02</span>SystemVerilog Testbenches</summary><p>Common verification data types, interfaces, tasks, timing, clock/reset generation and testbench structure.</p></details>
+          <details><summary><span>03</span>Assertions and Checking</summary><p>Immediate and concurrent assertions, properties, sequences and common protocol checks.</p></details>
+          <details><summary><span>04</span>Random Testing and Coverage</summary><p>Constrained random stimulus, covergroups, coverpoints and measuring exercised scenarios.</p></details>
+          <details><summary><span>05</span>Introduction to UVM</summary><p>Components, agents, drivers, monitors, sequencers, scoreboards and reusable environments.</p></details>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="audience-heading">
+        <div class="section-heading"><p class="overline">Intended readers</p><h2 id="audience-heading">Who is this for?</h2></div>
+        <div class="audience">
+          <div>ECE, EEE and other electronics students</div>
+          <div>RTL design learners moving toward verification</div>
+          <div>VLSI freshers exploring Design Verification roles</div>
+          <div>Students beginning SystemVerilog and UVM</div>
+        </div>
+      </section>
+
+      <section class="cta" aria-labelledby="cta-title">
+        <div><p class="overline">Start learning</p><h2 id="cta-title">Build a stronger understanding of Design Verification.</h2><p>Explore the theory, strengthen your fundamentals and develop a foundation for further verification study.</p></div>
+        <div class="actions"><a class="btn btn-buy" href="https://payments.cashfree.com/forms/dv-theory" target="_blank" rel="noopener noreferrer">Buy Now <span aria-hidden="true">↗</span></a></div>
+      </section>
+    </div>
+  </main>
+
+  <footer>
+    <div class="wrap footer-flex">
+      <span>© 2026 Principia Press. All Rights Reserved.</span>
+      <nav class="footer-links" aria-label="Footer"><a href="ebooks.html">E-Books</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="refund.html">Refund Policy</a><a href="contact.html">Contact</a></nav>
+    </div>
+  </footer>
+</body>
+</html>
