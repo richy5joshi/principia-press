@@ -24,7 +24,8 @@
 <link
     rel="canonical"
     href="https://richy5joshi.github.io/principia-press/rtl-design.html"
-    
+>
+
     <style>
 
         * {
@@ -453,6 +454,66 @@
             }
         }
 
+
+        /* PRODUCT ACTIONS: Gold purchase + outlined catalog navigation */
+        .book-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px;
+            align-items: stretch;
+            margin-top: 27px;
+        }
+        .book-actions a {
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+            min-height: 52px;
+            padding: 13px 27px;
+            font-size: 17px;
+            font-family: "Times New Roman", Times, serif;
+            font-weight: bold;
+            line-height: 1.3;
+            text-decoration: none;
+            text-align: center;
+            border-radius: 4px;
+            transition: background-color .25s, border-color .25s, color .25s, transform .25s;
+        }
+        .book-actions .buy-button {
+            background: #d4af37;
+            border: 1px solid #d4af37;
+            color: #050505;
+            margin: 0;
+        }
+        .book-actions .buy-button:hover {
+            background: #f5d98b;
+            border-color: #f5d98b;
+            transform: translateY(-2px);
+        }
+        .book-actions .browse-button {
+            background: transparent;
+            border: 1px solid #8f6b25;
+            color: #f5d98b;
+        }
+        .book-actions .browse-button:hover {
+            background: #d4af37;
+            border-color: #d4af37;
+            color: #050505;
+            transform: translateY(-2px);
+        }
+        .book-actions a:focus-visible, nav a:focus-visible {
+            outline: 3px solid #fff2b0;
+            outline-offset: 3px;
+        }
+        @media (max-width: 520px) {
+            nav { flex-wrap: wrap; justify-content: center; }
+            .book-actions { flex-direction: column; }
+            .book-actions a { width: 100%; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .book-actions a, .brand-name, .book-title { animation: none; transition: none; }
+        }
+        
     </style>
 </head>
 
@@ -573,9 +634,10 @@
                 </div>
 
 
-                <a href="#" class="buy-button">
-                    Buy Now
-                </a>
+                <div class="book-actions">
+                <a href="https://payments.cashfree.com/forms/rtl-100-qns" class="buy-button" target="_blank" rel="noopener noreferrer" aria-label="Buy RTL Design 100 FAQs via Cashfree">Buy Now <span aria-hidden="true">↗</span></a>
+                <a href="ebooks.html" class="browse-button">View All E-Books <span aria-hidden="true">→</span></a>
+            </div>
 
             </div>
 
@@ -934,9 +996,10 @@
                 FSMs, Timing, Synthesis and coding practices.
             </p>
 
-            <a href="#" class="buy-button">
-                Buy Now
-            </a>
+            <div class="book-actions">
+                <a href="https://payments.cashfree.com/forms/rtl-100-qns" class="buy-button" target="_blank" rel="noopener noreferrer" aria-label="Buy RTL Design 100 FAQs via Cashfree">Buy Now <span aria-hidden="true">↗</span></a>
+                <a href="ebooks.html" class="browse-button">View All E-Books <span aria-hidden="true">→</span></a>
+            </div>
 
         </section>
 
@@ -953,4 +1016,3 @@
 
 </body>
 </html>
-
