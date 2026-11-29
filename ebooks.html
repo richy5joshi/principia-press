@@ -495,6 +495,23 @@
             .book-buttons a { transition: none; }
         }
 
+
+        /* NEW BOOK: Design Verification Theory */
+        .book-card.new-release { border-color: #9c762e; }
+        .new-release .book-cover { position: relative; }
+        .new-release .book-category { color: #f5d98b; }
+        .new-book-label {
+            display: inline-flex; align-items: center; gap: 8px;
+            margin-top: 21px; padding: 7px 12px;
+            font: 700 11px/1.2 "Times New Roman", Times, serif;
+            text-transform: uppercase; letter-spacing: 1.8px;
+            color: #f5d98b; background: #241b09;
+            border: 1px solid #9d772f; border-radius: 2px;
+        }
+        .new-book-label::before { content: "✦"; font-size: 12px; }
+        .new-release .book-category { margin-top: 14px; }
+        .book-buttons a { -webkit-tap-highlight-color: transparent; }
+
     </style>
 
 </head>
@@ -929,6 +946,41 @@
             </div>
 
         </div>
+
+        <!-- =========================
+             BOOK 6 — DESIGN VERIFICATION THEORY
+             Image: upload dv_theory.png to GitHub root
+        ========================== -->
+        <article class="book-card new-release">
+            <div class="book-cover">
+                <img src="./dv_theory.png"
+                     alt="Design Verification Theory e-book cover"
+                     loading="lazy">
+            </div>
+            <span class="new-book-label">New publication</span>
+            <div class="book-category">Design Verification • Theory</div>
+            <h2 class="book-title">Design Verification Theory</h2>
+            <p class="book-description">
+                Build a strong foundation in RTL verification with a structured,
+                concept-first guide covering testbenches, SystemVerilog,
+                assertions, functional coverage and introductory UVM.
+            </p>
+            <div class="book-meta">
+                <span>Format: E-Book</span>
+                <span>Focus: DV Theory</span>
+            </div>
+            <div class="book-buttons">
+                <a href="dv-theory.html"
+                   class="details-btn"
+                   aria-label="View details for Design Verification Theory">View Details</a>
+                <a href="https://payments.cashfree.com/forms/dv-theory"
+                   class="buy-btn"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   aria-label="Buy Design Verification Theory through Cashfree (opens in a new tab)">Buy Now</a>
+            </div>
+        </article>
+
 
 
     </div>
