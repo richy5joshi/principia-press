@@ -384,6 +384,117 @@
 
         }
 
+    
+        /* =====================================================
+           BUTTON FIX — SAME POSITION, SIZE AND SPACING
+           View Details: book page | Buy Now: Cashfree checkout
+        ===================================================== */
+        .book-card {
+            display: flex;
+            flex-direction: column;
+            min-width: 0;
+            height: 100%;
+        }
+
+        .book-description {
+            flex-grow: 1;
+        }
+
+        .book-meta {
+            margin-top: 22px;
+        }
+
+        .book-buttons {
+            width: 100%;
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            align-items: stretch;
+            gap: 12px;
+            margin-top: 22px;
+        }
+
+        .book-buttons a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 7px;
+            min-height: 52px;
+            width: 100%;
+            padding: 12px 10px;
+            border-radius: 6px;
+            border: 1px solid #af8733;
+            font: 700 15px/1.25 "Times New Roman", Times, serif;
+            letter-spacing: 0.15px;
+            text-decoration: none;
+            text-align: center;
+            white-space: nowrap;
+            box-sizing: border-box;
+            cursor: pointer;
+            transition: background 220ms ease, color 220ms ease,
+                        border-color 220ms ease, transform 220ms ease,
+                        box-shadow 220ms ease;
+        }
+
+        .book-buttons .details-btn {
+            color: #f5d98b;
+            background: linear-gradient(135deg, #141006, #090909);
+            border-color: #87692b;
+        }
+
+        .book-buttons .details-btn::after {
+            content: "→";
+            font-size: 17px;
+            line-height: 1;
+        }
+
+        .book-buttons .details-btn:hover {
+            color: #090909;
+            background: #f5d98b;
+            border-color: #f5d98b;
+            transform: translateY(-2px);
+        }
+
+        .book-buttons .buy-btn {
+            color: #160f05;
+            background: linear-gradient(110deg, #c89737, #f5d98b 51%, #d8a849);
+            border-color: #f0cb70;
+            box-shadow: 0 8px 22px rgba(197, 147, 45, .14);
+        }
+
+        .book-buttons .buy-btn::after {
+            content: "↗";
+            font-size: 16px;
+            line-height: 1;
+        }
+
+        .book-buttons .buy-btn:hover {
+            color: #090909;
+            background: linear-gradient(110deg, #f2cc72, #fff0b9 51%, #eec46c);
+            border-color: #fff0b9;
+            box-shadow: 0 12px 28px rgba(212, 175, 55, .28);
+            transform: translateY(-2px);
+        }
+
+        .book-buttons a:focus-visible {
+            outline: 3px solid #ffffff;
+            outline-offset: 3px;
+        }
+
+        .book-buttons a:active {
+            transform: translateY(0);
+        }
+
+        @media (max-width: 390px) {
+            .book-buttons {
+                grid-template-columns: minmax(0, 1fr);
+                gap: 10px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .book-buttons a { transition: none; }
+        }
+
     </style>
 
 </head>
@@ -518,7 +629,7 @@
                 <a
                     href="de-5-days.html"
                     class="details-btn"
-                >
+                 aria-label="View details for Digital Electronics in 5 Days">
                     View Details
                 </a>
 
@@ -527,7 +638,7 @@
                     class="buy-btn"
                     target="_blank"
                     rel="noopener noreferrer"
-                >
+                 aria-label="Buy Digital Electronics in 5 Days through Cashfree (opens in a new tab)">
                     Buy Now
                 </a>
 
@@ -589,7 +700,7 @@
                 <a
                     href="physical-design-7-days.html"
                     class="details-btn"
-                >
+                 aria-label="View details for Physical Design in 7 Days">
                     View Details
                 </a>
 
@@ -598,7 +709,7 @@
                     class="buy-btn"
                     target="_blank"
                     rel="noopener noreferrer"
-                >
+                 aria-label="Buy Physical Design in 7 Days through Cashfree (opens in a new tab)">
                     Buy Now
                 </a>
 
@@ -659,7 +770,7 @@
                 <a
                     href="de-faqs.html"
                     class="details-btn"
-                >
+                 aria-label="View details for 200+ DE FAQs for Interview Prep">
                     View Details
                 </a>
 
@@ -668,7 +779,7 @@
                     class="buy-btn"
                     target="_blank"
                     rel="noopener noreferrer"
-                >
+                 aria-label="Buy 200+ DE FAQs for Interview Prep through Cashfree (opens in a new tab)">
                     Buy Now
                 </a>
 
@@ -731,7 +842,7 @@
                 <a
                     href="design-verification.html"
                     class="details-btn"
-                >
+                 aria-label="View details for Design &amp; Verification Interview Questions">
                     View Details
                 </a>
 
@@ -740,7 +851,7 @@
                     class="buy-btn"
                     target="_blank"
                     rel="noopener noreferrer"
-                >
+                 aria-label="Buy Design &amp; Verification Interview Questions through Cashfree (opens in a new tab)">
                     Buy Now
                 </a>
 
@@ -802,7 +913,7 @@
                 <a
                     href="rtl-design.html"
                     class="details-btn"
-                >
+                 aria-label="View details for RTL Design 100 FAQs for Interview Prep">
                     View Details
                 </a>
 
@@ -811,7 +922,7 @@
                     class="buy-btn"
                     target="_blank"
                     rel="noopener noreferrer"
-                >
+                 aria-label="Buy RTL Design 100 FAQs for Interview Prep through Cashfree (opens in a new tab)">
                     Buy Now
                 </a>
 
