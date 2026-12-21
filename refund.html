@@ -11,297 +11,19 @@
         content="Refund and Cancellation Policy for Principia Press digital e-books and technical publications."
     >
 
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        body {
-            font-family: "Times New Roman", Times, serif;
-            background: #050505;
-            color: #ffffff;
-            line-height: 1.7;
-        }
-
-        header {
-            width: 100%;
-            padding: 18px 5%;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            border-bottom: 1px solid #3d2d0d;
-            background: #050505;
-        }
-
-        .brand {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            text-decoration: none;
-            white-space: nowrap;
-        }
-
-        .brand-logo {
-            width: 55px;
-            height: 55px;
-            object-fit: contain;
-            display: block;
-        }
-
-        .brand-name {
-            font-family: "Times New Roman", Times, serif;
-            font-size: 32px;
-            font-weight: 700;
-            letter-spacing: 0.5px;
-            background:
-                linear-gradient(
-                    90deg,
-                    #C89B3C 0%,
-                    #F5D98B 25%,
-                    #FFFFFF 50%,
-                    #F5D98B 75%,
-                    #C89B3C 100%
-                );
-            background-size: 250% auto;
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-            animation: goldShine 5s linear infinite;
-        }
-
-        @keyframes goldShine {
-            0% {
-                background-position: 250% center;
-            }
-
-            100% {
-                background-position: -250% center;
-            }
-        }
-
-        nav {
-            display: flex;
-            gap: 30px;
-        }
-
-        nav a {
-            color: #ffffff;
-            text-decoration: none;
-            font-size: 17px;
-            transition: 0.3s;
-        }
-
-        nav a:hover {
-            color: #d4af37;
-        }
-
-        .container {
-            width: 90%;
-            max-width: 1200px;
-            margin: auto;
-        }
-
-        .page-hero {
-            padding: 80px 0 55px;
-        }
-
-        .category {
-            color: #d4af37;
-            text-transform: uppercase;
-            letter-spacing: 2px;
-            font-size: 15px;
-            margin-bottom: 12px;
-        }
-
-        .page-title {
-            font-size: 52px;
-            line-height: 1.15;
-            margin-bottom: 20px;
-
-            background:
-                linear-gradient(
-                    90deg,
-                    #C89B3C 0%,
-                    #F5D98B 25%,
-                    #FFFFFF 50%,
-                    #F5D98B 75%,
-                    #C89B3C 100%
-                );
-
-            background-size: 250% auto;
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-            animation: goldShine 5s linear infinite;
-        }
-
-        .page-subtitle {
-            font-size: 21px;
-            color: #d0d0d0;
-            max-width: 900px;
-        }
-
-        .gold-line {
-            width: 100px;
-            height: 2px;
-            background: #d4af37;
-            margin-top: 35px;
-        }
-
-        .section {
-            padding: 25px 0 50px;
-        }
-
-        .section h2 {
-            font-size: 34px;
-            margin-bottom: 18px;
-            color: #ffffff;
-        }
-
-        .section p {
-            color: #c7c7c7;
-            font-size: 18px;
-            line-height: 1.8;
-            max-width: 950px;
-            margin-bottom: 18px;
-        }
-
-        .policy-box {
-            border: 1px solid #493812;
-            padding: 22px;
-            background: #090909;
-            margin: 25px 0;
-        }
-
-        .policy-box h3 {
-            color: #d4af37;
-            font-size: 22px;
-            margin-bottom: 10px;
-        }
-
-        .policy-box p {
-            margin-bottom: 0;
-        }
-
-        .highlight {
-            color: #f5d98b;
-        }
-
-        .contact-box {
-            border: 1px solid #8f6b25;
-            padding: 35px 30px;
-            background:
-                linear-gradient(
-                    135deg,
-                    #080808,
-                    #0c0c0c
-                );
-            margin-top: 25px;
-        }
-
-        .contact-box p {
-            margin-bottom: 8px;
-        }
-
-        .contact-email {
-            color: #d4af37;
-            font-size: 19px;
-            text-decoration: none;
-        }
-
-        .contact-email:hover {
-            color: #f5d98b;
-        }
-
-        footer {
-            border-top: 1px solid #3d2d0d;
-            padding: 30px 20px;
-            text-align: center;
-            color: #8e8e8e;
-            margin-top: 50px;
-        }
-
-        .footer-links {
-            margin-bottom: 12px;
-        }
-
-        .footer-links a {
-            color: #bcbcbc;
-            text-decoration: none;
-            margin: 0 8px;
-            font-size: 15px;
-        }
-
-        .footer-links a:hover {
-            color: #d4af37;
-        }
-
-        @media (max-width: 900px) {
-            .page-title {
-                font-size: 44px;
-            }
-        }
-
-        @media (max-width: 700px) {
-            header {
-                flex-direction: column;
-                gap: 18px;
-            }
-
-            nav {
-                gap: 18px;
-                flex-wrap: wrap;
-                justify-content: center;
-            }
-
-            .brand-name {
-                font-size: 28px;
-            }
-
-            .page-hero {
-                padding-top: 50px;
-            }
-
-            .page-title {
-                font-size: 38px;
-            }
-
-            .section h2 {
-                font-size: 29px;
-            }
-        }
-    </style>
+    <link rel="stylesheet" href="press.css">
 </head>
 
-<body>
+<body class="legal">
 
-<header>
-
-    <a href="index.html" class="brand">
-
-        <img
-            src="./PP_black Backgrund.png"
-            alt="Principia Press Logo"
-            class="brand-logo"
-        >
-
-        <span class="brand-name">
-            Principia Press
-        </span>
-
-    </a>
-
-    <nav>
-        <a href="index.html">Home</a>
-        <a href="ebooks.html">E-Books</a>
-        <a href="about.html">About</a>
-        <a href="contact.html">Contact</a>
-    </nav>
-
-</header>
-
+<header><div class="bar">
+    <a href="index.html" class="brand"><img src="pp.png" alt="">Principia Press</a>
+    <nav aria-label="Main"><a href="index.html">Home</a><a href="ebooks.html">E-Books</a><a href="index.html#services">Services</a> <a href="about.html">About</a><a href="contact.html">Contact</a></nav>
+    <form class="store-search" role="search" action="ebooks.html">
+        <input type="search" name="q" aria-label="Search e-books" placeholder="Search e-books">
+        <button aria-label="Search"><svg width="19" height="19" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg></button>
+    </form>
+</div></header>
 
 <main class="container">
 
@@ -327,7 +49,6 @@
 
     </section>
 
-
     <!-- INTRODUCTION -->
 
     <section class="section">
@@ -349,7 +70,6 @@
         </p>
 
     </section>
-
 
     <!-- DIGITAL PRODUCTS -->
 
@@ -381,7 +101,6 @@
 
     </section>
 
-
     <!-- CANCELLATION -->
 
     <section class="section">
@@ -403,7 +122,6 @@
         </p>
 
     </section>
-
 
     <!-- REFUNDS -->
 
@@ -453,7 +171,6 @@
 
     </section>
 
-
     <!-- FAILED TRANSACTIONS -->
 
     <section class="section">
@@ -477,7 +194,6 @@
 
     </section>
 
-
     <!-- PAYMENT PROVIDERS -->
 
     <section class="section">
@@ -500,7 +216,6 @@
 
     </section>
 
-
     <!-- DELIVERY ISSUES -->
 
     <section class="section">
@@ -520,7 +235,6 @@
         </p>
 
     </section>
-
 
     <!-- CONTACT -->
 
@@ -562,7 +276,6 @@
 
     </section>
 
-
     <!-- POLICY CHANGES -->
 
     <section class="section">
@@ -583,7 +296,6 @@
 
     </section>
 
-
     <!-- EFFECTIVE DATE -->
 
     <section class="section">
@@ -599,46 +311,11 @@
 
     </section>
 
-
 </main>
 
-
-<footer>
-
-    <div class="footer-links">
-
-        <a href="index.html">
-            Home
-        </a>
-
-        <a href="ebooks.html">
-            E-Books
-        </a>
-
-        <a href="about.html">
-            About
-        </a>
-
-        <a href="contact.html">
-            Contact
-        </a>
-
-        <a href="privacy.html">
-            Privacy Policy
-        </a>
-
-        <a href="terms.html">
-            Terms & Conditions
-        </a>
-
-        <a href="refund.html">
-            Refund & Cancellation
-        </a>
-
-    </div>
-
-    © 2026 Principia Press. All Rights Reserved.
-
+<footer><div>© 2026 Principia Press. All Rights Reserved.</div>
+    <div><a href="index.html">Home</a><a href="ebooks.html">E-Books</a><a href="index.html#services">Services</a> <a href="about.html">About</a><a href="contact.html">Contact</a>
+    <a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms &amp; Conditions</a><a href="refund.html">Refund Policy</a></div>
 </footer>
 
 </body>

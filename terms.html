@@ -17,559 +17,30 @@
         content="Terms and Conditions for Principia Press digital publications and e-books."
     >
 
-    <style>
-
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        html {
-            scroll-behavior: smooth;
-        }
-
-        body {
-            background: #050505;
-            color: #ffffff;
-
-            font-family:
-                "Times New Roman",
-                Times,
-                serif;
-
-            line-height: 1.7;
-        }
-
-
-        /* =====================================================
-           HEADER
-        ===================================================== */
-
-        header {
-
-            width: 100%;
-
-            padding:
-                18px 5%;
-
-            display: flex;
-
-            justify-content: space-between;
-
-            align-items: center;
-
-            border-bottom:
-                1px solid #3d2d0d;
-
-            background: #050505;
-        }
-
-
-        .brand {
-
-            display: flex;
-
-            align-items: center;
-
-            gap: 12px;
-
-            text-decoration: none;
-
-            white-space: nowrap;
-        }
-
-
-        .brand-logo {
-
-            width: 55px;
-
-            height: 55px;
-
-            object-fit: contain;
-
-            display: block;
-        }
-
-
-        .brand-name {
-
-            font-family:
-                "Times New Roman",
-                Times,
-                serif;
-
-            font-size: 32px;
-
-            font-weight: 700;
-
-            letter-spacing: 0.5px;
-
-            background:
-
-                linear-gradient(
-                    90deg,
-                    #C89B3C 0%,
-                    #F5D98B 25%,
-                    #FFFFFF 50%,
-                    #F5D98B 75%,
-                    #C89B3C 100%
-                );
-
-            background-size: 250% auto;
-
-            -webkit-background-clip: text;
-
-            -webkit-text-fill-color: transparent;
-
-            background-clip: text;
-
-            animation:
-                goldShine 5s linear infinite;
-        }
-
-
-        @keyframes goldShine {
-
-            0% {
-                background-position:
-                    250% center;
-            }
-
-            100% {
-                background-position:
-                    -250% center;
-            }
-        }
-
-
-        nav {
-
-            display: flex;
-
-            gap: 30px;
-        }
-
-
-        nav a {
-
-            color: #ffffff;
-
-            text-decoration: none;
-
-            font-size: 17px;
-
-            transition: 0.3s;
-        }
-
-
-        nav a:hover {
-
-            color: #d4af37;
-        }
-
-
-        /* =====================================================
-           MAIN CONTAINER
-        ===================================================== */
-
-        .container {
-
-            width: 90%;
-
-            max-width: 1000px;
-
-            margin: auto;
-        }
-
-
-        /* =====================================================
-           HERO
-        ===================================================== */
-
-        .hero {
-
-            padding:
-                85px 0 55px;
-
-            text-align: center;
-        }
-
-
-        .category {
-
-            color: #d4af37;
-
-            font-size: 15px;
-
-            text-transform: uppercase;
-
-            letter-spacing: 2px;
-
-            margin-bottom: 15px;
-        }
-
-
-        .hero h1 {
-
-            font-size: 52px;
-
-            line-height: 1.15;
-
-            margin-bottom: 20px;
-
-            background:
-
-                linear-gradient(
-                    90deg,
-                    #C89B3C 0%,
-                    #F5D98B 25%,
-                    #FFFFFF 50%,
-                    #F5D98B 75%,
-                    #C89B3C 100%
-                );
-
-            background-size: 250% auto;
-
-            -webkit-background-clip: text;
-
-            -webkit-text-fill-color: transparent;
-
-            background-clip: text;
-
-            animation:
-                goldShine 5s linear infinite;
-        }
-
-
-        .hero p {
-
-            color: #c7c7c7;
-
-            font-size: 19px;
-
-            max-width: 800px;
-
-            margin: auto;
-        }
-
-
-        .gold-line {
-
-            width: 100px;
-
-            height: 2px;
-
-            background: #d4af37;
-
-            margin:
-                30px auto 0;
-        }
-
-
-        /* =====================================================
-           CONTENT SECTIONS
-        ===================================================== */
-
-        .section {
-
-            padding:
-                25px 0 55px;
-        }
-
-
-        .section h2 {
-
-            font-size: 32px;
-
-            color: #ffffff;
-
-            margin-bottom: 18px;
-        }
-
-
-        .section p {
-
-            color: #c7c7c7;
-
-            font-size: 18px;
-
-            line-height: 1.8;
-
-            max-width: 950px;
-
-            margin-bottom: 18px;
-        }
-
-
-        .section ul {
-
-            margin:
-                15px 0 20px 25px;
-
-            color: #c7c7c7;
-
-            font-size: 18px;
-
-            line-height: 1.8;
-        }
-
-
-        .section li {
-
-            margin-bottom: 8px;
-        }
-
-
-        .highlight {
-
-            border-left:
-                3px solid #d4af37;
-
-            border-top:
-                1px solid #3d2d0d;
-
-            border-right:
-                1px solid #3d2d0d;
-
-            border-bottom:
-                1px solid #3d2d0d;
-
-            background: #090909;
-
-            padding:
-                22px 25px;
-
-            margin:
-                25px 0;
-        }
-
-
-        .highlight p {
-
-            margin-bottom: 0;
-        }
-
-
-        strong {
-
-            color: #e5c76b;
-        }
-
-
-        /* =====================================================
-           CONTACT BOX
-        ===================================================== */
-
-        .contact-box {
-
-            border:
-                1px solid #8f6b25;
-
-            background: #090909;
-
-            padding:
-                30px;
-
-            margin-top: 20px;
-        }
-
-
-        .contact-box p {
-
-            margin-bottom: 8px;
-        }
-
-
-        .contact-email {
-
-            color: #d4af37;
-
-            text-decoration: none;
-        }
-
-
-        .contact-email:hover {
-
-            color: #f5d98b;
-        }
-
-
-        /* =====================================================
-           FOOTER
-        ===================================================== */
-
-        footer {
-
-            border-top:
-                1px solid #3d2d0d;
-
-            padding:
-                30px 20px;
-
-            text-align: center;
-
-            color: #8e8e8e;
-
-            margin-top: 30px;
-        }
-
-
-        footer div {
-
-            margin-bottom: 12px;
-        }
-
-
-        footer a {
-
-            color: #8e8e8e;
-
-            text-decoration: none;
-
-            margin:
-                0 10px;
-
-            transition: 0.3s;
-        }
-
-
-        footer a:hover {
-
-            color: #d4af37;
-        }
-
-
-        /* =====================================================
-           RESPONSIVE
-        ===================================================== */
-
-        @media (max-width: 900px) {
-
-            .hero h1 {
-
-                font-size: 44px;
-            }
-
-        }
-
-
-        @media (max-width: 700px) {
-
-            header {
-
-                flex-direction: column;
-
-                gap: 20px;
-
-                text-align: center;
-            }
-
-
-            nav {
-
-                gap: 18px;
-
-                flex-wrap: wrap;
-
-                justify-content: center;
-            }
-
-
-            .brand-name {
-
-                font-size: 28px;
-            }
-
-
-            .hero {
-
-                padding-top: 50px;
-            }
-
-
-            .hero h1 {
-
-                font-size: 38px;
-            }
-
-
-            .section h2 {
-
-                font-size: 29px;
-            }
-
-
-            .section p,
-            .section ul {
-
-                font-size: 17px;
-            }
-
-        }
-
-    </style>
+    <link rel="stylesheet" href="press.css">
 
 </head>
 
-
-<body>
-
+<body class="legal">
 
 <!-- =====================================================
      HEADER
 ===================================================== -->
 
-<header>
-
-    <a
-        href="index.html"
-        class="brand"
-    >
-
-        <img
-            src="./PP_black Backgrund.png"
-            alt="Principia Press Logo"
-            class="brand-logo"
-        >
-
-        <span class="brand-name">
-            Principia Press
-        </span>
-
-    </a>
-
-
-    <nav>
-
-        <a href="index.html">
-            Home
-        </a>
-
-        <a href="ebooks.html">
-            E-Books
-        </a>
-
-        <a href="about.html">
-            About
-        </a>
-
-        <a href="contact.html">
-            Contact
-        </a>
-
-    </nav>
-
-</header>
-
-
+<header><div class="bar">
+    <a href="index.html" class="brand"><img src="pp.png" alt="">Principia Press</a>
+    <nav aria-label="Main"><a href="index.html">Home</a><a href="ebooks.html">E-Books</a><a href="index.html#services">Services</a> <a href="about.html">About</a><a href="contact.html">Contact</a></nav>
+    <form class="store-search" role="search" action="ebooks.html">
+        <input type="search" name="q" aria-label="Search e-books" placeholder="Search e-books">
+        <button aria-label="Search"><svg width="19" height="19" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg></button>
+    </form>
+</div></header>
 
 <!-- =====================================================
      MAIN CONTENT
 ===================================================== -->
 
 <main class="container">
-
 
     <!-- =================================================
          HERO
@@ -594,8 +65,6 @@
         <div class="gold-line"></div>
 
     </section>
-
-
 
     <!-- =================================================
          1. ACCEPTANCE
@@ -624,8 +93,6 @@
 
     </section>
 
-
-
     <!-- =================================================
          2. ABOUT
     ================================================== -->
@@ -650,8 +117,6 @@
         </p>
 
     </section>
-
-
 
     <!-- =================================================
          3. DIGITAL PRODUCTS
@@ -690,8 +155,6 @@
         </div>
 
     </section>
-
-
 
     <!-- =================================================
          4. PRICING
@@ -741,8 +204,6 @@
 
     </section>
 
-
-
     <!-- =================================================
          5. DELIVERY
     ================================================== -->
@@ -776,8 +237,6 @@
         </p>
 
     </section>
-
-
 
     <!-- =================================================
          6. LICENSE / PERSONAL USE
@@ -834,8 +293,6 @@
 
     </section>
 
-
-
     <!-- =================================================
          7. COPYRIGHT
     ================================================== -->
@@ -880,8 +337,6 @@
 
     </section>
 
-
-
     <!-- =================================================
          8. CONTENT ACCURACY
     ================================================== -->
@@ -916,8 +371,6 @@
 
     </section>
 
-
-
     <!-- =================================================
          9. EXTERNAL LINKS
     ================================================== -->
@@ -949,8 +402,6 @@
 
     </section>
 
-
-
     <!-- =================================================
          10. REFUNDS
     ================================================== -->
@@ -973,8 +424,6 @@
         </p>
 
     </section>
-
-
 
     <!-- =================================================
          11. WEBSITE AVAILABILITY
@@ -1000,8 +449,6 @@
         </p>
 
     </section>
-
-
 
     <!-- =================================================
          12. LIABILITY
@@ -1029,8 +476,6 @@
         </p>
 
     </section>
-
-
 
     <!-- =================================================
          13. CHANGES
@@ -1060,8 +505,6 @@
 
     </section>
 
-
-
     <!-- =================================================
          14. GOVERNING LAW
     ================================================== -->
@@ -1087,8 +530,6 @@
 
     </section>
 
-
-
     <!-- =================================================
          15. CONTACT
     ================================================== -->
@@ -1104,7 +545,6 @@
             Conditions, digital products, payments or other
             website-related matters, please contact us.
         </p>
-
 
         <div class="contact-box">
 
@@ -1128,8 +568,6 @@
 
     </section>
 
-
-
     <!-- =================================================
          EFFECTIVE DATE
     ================================================== -->
@@ -1152,55 +590,16 @@
 
     </section>
 
-
 </main>
-
-
 
 <!-- =====================================================
      FOOTER
 ===================================================== -->
 
-<footer>
-
-    <div>
-        © 2026 Principia Press. All Rights Reserved.
-    </div>
-
-    <div>
-
-        <a href="index.html">
-            Home
-        </a>
-
-        <a href="ebooks.html">
-            E-Books
-        </a>
-
-        <a href="about.html">
-            About
-        </a>
-
-        <a href="contact.html">
-            Contact
-        </a>
-
-        <a href="privacy.html">
-            Privacy Policy
-        </a>
-
-        <a href="terms.html">
-            Terms &amp; Conditions
-        </a>
-
-        <a href="refund.html">
-            Refund &amp; Cancellation
-        </a>
-
-    </div>
-
+<footer><div>© 2026 Principia Press. All Rights Reserved.</div>
+    <div><a href="index.html">Home</a><a href="ebooks.html">E-Books</a><a href="index.html#services">Services</a> <a href="about.html">About</a><a href="contact.html">Contact</a>
+    <a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms &amp; Conditions</a><a href="refund.html">Refund Policy</a></div>
 </footer>
-
 
 </body>
 

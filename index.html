@@ -27,1123 +27,31 @@
         name="robots"
         content="index, follow"
     >
-    <style>
+    <link rel="stylesheet" href="press.css">
 
-        /* =====================================================
-           RESET
-        ===================================================== */
-
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        html {
-            scroll-behavior: smooth;
-        }
-
-        body {
-            font-family: "Times New Roman", Times, serif;
-            background: #050505;
-            color: #ffffff;
-            line-height: 1.6;
-            overflow-x: hidden;
-        }
-
-
-        /* =====================================================
-           HEADER
-        ===================================================== */
-
-        header {
-            height: 82px;
-            padding: 0 6%;
-
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-
-            position: sticky;
-            top: 0;
-            z-index: 1000;
-
-            background: #050505;
-
-            border-bottom: 1px solid
-                rgba(245, 217, 139, 0.18);
-        }
-
-
-        /* =====================================================
-           BRAND
-        ===================================================== */
-
-        .brand {
-            display: flex;
-            align-items: center;
-            gap: 16px;
-
-            text-decoration: none;
-            white-space: nowrap;
-        }
-
-        .brand-logo {
-            width: 70px;
-            height: 70px;
-
-            object-fit: contain;
-            display: block;
-
-            flex-shrink: 0;
-        }
-
-        .brand-name {
-            font-family: "Times New Roman", Times, serif;
-
-            font-size: 32px;
-            font-weight: 700;
-
-            letter-spacing: 1px;
-            line-height: 1;
-
-            display: inline-block;
-
-            background:
-                linear-gradient(
-                    115deg,
-                    #8f6500 0%,
-                    #d4a72c 15%,
-                    #fff1a8 30%,
-                    #f5d36b 42%,
-                    #fff8cf 50%,
-                    #d6a62c 65%,
-                    #9b6b00 80%,
-                    #f6d66b 100%
-                );
-
-            background-size: 250% 100%;
-
-            -webkit-background-clip: text;
-            background-clip: text;
-
-            -webkit-text-fill-color: transparent;
-
-            animation: goldShine 5s linear infinite;
-
-            text-shadow:
-                0 0 10px rgba(245, 217, 139, 0.12);
-        }
-
-        .brand:hover .brand-name {
-            text-shadow:
-                0 0 20px rgba(245, 217, 139, 0.30);
-        }
-
-
-        /* =====================================================
-           GOLD SHINE
-        ===================================================== */
-
-        @keyframes goldShine {
-
-            0% {
-                background-position: 250% center;
-            }
-
-            100% {
-                background-position: -250% center;
-            }
-
-        }
-
-
-        /* =====================================================
-           NAVIGATION
-        ===================================================== */
-
-        nav {
-            display: flex;
-            align-items: center;
-            gap: 42px;
-        }
-
-        nav a {
-            position: relative;
-
-            color: #ffffff;
-
-            text-decoration: none;
-
-            font-family: "Times New Roman", Times, serif;
-
-            font-size: 16px;
-            font-weight: 700;
-
-            transition: color 0.3s ease;
-        }
-
-        nav a:hover {
-            color: #ffffff;
-        }
-
-        nav a::after {
-            content: "";
-
-            position: absolute;
-
-            left: 0;
-            bottom: -9px;
-
-            width: 0;
-            height: 2px;
-
-            background: #ffffff;
-
-            transition: width 0.3s ease;
-        }
-
-        nav a:hover::after {
-            width: 100%;
-        }
-
-        nav a.active::after {
-            width: 100%;
-            background: #ffffff;
-        }
-
-
-        /* =====================================================
-           HERO
-        ===================================================== */
-
-        .hero {
-            min-height: 650px;
-
-            display: flex;
-            align-items: center;
-
-            position: relative;
-            overflow: hidden;
-
-            padding: 100px 6%;
-
-            background:
-                radial-gradient(
-                    circle at 80% 25%,
-                    rgba(245, 217, 139, 0.15),
-                    transparent 32%
-                ),
-
-                radial-gradient(
-                    circle at 15% 80%,
-                    rgba(200, 155, 60, 0.10),
-                    transparent 30%
-                ),
-
-                linear-gradient(
-                    135deg,
-                    #050505,
-                    #111111,
-                    #18130a
-                );
-        }
-
-        .hero::before {
-            content: "";
-
-            position: absolute;
-
-            width: 500px;
-            height: 500px;
-
-            border-radius: 50%;
-
-            border: 1px solid
-                rgba(245, 217, 139, 0.10);
-
-            right: -180px;
-            top: -190px;
-
-            animation:
-                floatingCircle 8s ease-in-out infinite;
-        }
-
-        .hero::after {
-            content: "";
-
-            position: absolute;
-
-            width: 300px;
-            height: 300px;
-
-            border-radius: 50%;
-
-            border: 1px solid
-                rgba(245, 217, 139, 0.08);
-
-            left: -150px;
-            bottom: -150px;
-
-            animation:
-                floatingCircle 10s ease-in-out infinite reverse;
-        }
-
-        @keyframes floatingCircle {
-
-            0% {
-                transform: translateY(0);
-            }
-
-            50% {
-                transform: translateY(20px);
-            }
-
-            100% {
-                transform: translateY(0);
-            }
-
-        }
-
-
-        /* =====================================================
-           HERO CONTENT
-        ===================================================== */
-
-        .hero-content {
-            max-width: 1200px;
-            width: 100%;
-
-            margin: auto;
-
-            position: relative;
-            z-index: 2;
-        }
-
-        .hero-label {
-            display: inline-block;
-
-            padding: 8px 17px;
-            margin-bottom: 25px;
-
-            border: 1px solid
-                rgba(245, 217, 139, 0.30);
-
-            border-radius: 50px;
-
-            background:
-                rgba(245, 217, 139, 0.06);
-
-            font-family:
-                "Times New Roman",
-                Times,
-                serif;
-
-            font-size: 13px;
-            font-weight: 700;
-
-            letter-spacing: 3px;
-
-            text-transform: uppercase;
-
-            background-image:
-                linear-gradient(
-                    115deg,
-                    #a06e00,
-                    #d9ad38,
-                    #fff0a0,
-                    #d4a52b,
-                    #9a6800
-                );
-
-            background-size: 250% auto;
-
-            -webkit-background-clip: text;
-            background-clip: text;
-
-            -webkit-text-fill-color: transparent;
-
-            animation:
-                goldShine 6s linear infinite;
-        }
-
-        .hero h1 {
-            font-family:
-                "Times New Roman",
-                Times,
-                serif;
-
-            font-size:
-                clamp(48px, 7vw, 85px);
-
-            line-height: 1.02;
-
-            letter-spacing: -3px;
-
-            margin-bottom: 30px;
-
-            font-weight: 700;
-
-            animation:
-                fadeUp 1s ease forwards;
-        }
-
-        .hero h1 span {
-            background:
-                linear-gradient(
-                    115deg,
-                    #9b6b00 0%,
-                    #d6a62c 15%,
-                    #fff0a3 30%,
-                    #f5d36b 42%,
-                    #fff8cf 50%,
-                    #d4a52a 65%,
-                    #956500 80%,
-                    #f8da72 100%
-                );
-
-            background-size: 250% auto;
-
-            -webkit-background-clip: text;
-            background-clip: text;
-
-            -webkit-text-fill-color: transparent;
-
-            animation:
-                goldShine 5s linear infinite;
-        }
-
-        .hero p {
-            max-width: 690px;
-
-            font-family:
-                "Times New Roman",
-                Times,
-                serif;
-
-            font-size: 20px;
-
-            color: #cbd5e1;
-
-            margin-bottom: 38px;
-
-            animation:
-                fadeUp 1.2s ease forwards;
-        }
-
-        @keyframes fadeUp {
-
-            from {
-                opacity: 0;
-                transform: translateY(25px);
-            }
-
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-
-        }
-
-
-        /* =====================================================
-           BUTTON
-        ===================================================== */
-
-        .button {
-            display: inline-block;
-
-            padding: 14px 27px;
-
-            border-radius: 7px;
-
-            font-family:
-                "Times New Roman",
-                Times,
-                serif;
-
-            font-size: 17px;
-            font-weight: 700;
-
-            text-decoration: none;
-
-            color: #111111;
-
-            background:
-                linear-gradient(
-                    120deg,
-                    #b47d00 0%,
-                    #e2b93f 22%,
-                    #fff0a3 42%,
-                    #f3d267 50%,
-                    #d6a52b 72%,
-                    #9c6900 100%
-                );
-
-            background-size: 220% auto;
-
-            animation:
-                buttonGoldShine 5s linear infinite;
-
-            transition:
-                transform 0.3s ease,
-                box-shadow 0.3s ease;
-        }
-
-        .button:hover {
-            transform: translateY(-4px);
-
-            box-shadow:
-                0 15px 35px
-                rgba(245, 217, 139, 0.20);
-        }
-
-        @keyframes buttonGoldShine {
-
-            0% {
-                background-position: 200% center;
-            }
-
-            100% {
-                background-position: -200% center;
-            }
-
-        }
-
-
-        /* =====================================================
-           GENERAL SECTIONS
-        ===================================================== */
-
-        section {
-            max-width: 1200px;
-
-            margin: auto;
-
-            padding: 100px 6%;
-        }
-
-        .section-label {
-            font-family:
-                "Times New Roman",
-                Times,
-                serif;
-
-            font-size: 13px;
-            font-weight: 700;
-
-            letter-spacing: 3px;
-
-            text-transform: uppercase;
-
-            margin-bottom: 15px;
-
-            background:
-                linear-gradient(
-                    115deg,
-                    #a06e00,
-                    #d9ad38,
-                    #fff0a0,
-                    #d4a52b,
-                    #9a6800
-                );
-
-            background-size: 250% auto;
-
-            -webkit-background-clip: text;
-            background-clip: text;
-
-            -webkit-text-fill-color: transparent;
-
-            animation:
-                goldShine 6s linear infinite;
-        }
-
-        .section-title {
-            font-family:
-                "Times New Roman",
-                Times,
-                serif;
-
-            font-size:
-                clamp(35px, 5vw, 52px);
-
-            line-height: 1.1;
-
-            letter-spacing: -1px;
-
-            margin-bottom: 18px;
-        }
-
-        .section-title span {
-            background:
-                linear-gradient(
-                    115deg,
-                    #a06e00,
-                    #d9ad38,
-                    #fff0a0,
-                    #d4a52b,
-                    #9a6800
-                );
-
-            background-size: 250% auto;
-
-            -webkit-background-clip: text;
-            background-clip: text;
-
-            -webkit-text-fill-color: transparent;
-
-            animation:
-                goldShine 6s linear infinite;
-        }
-
-
-        /* =====================================================
-           FEATURED E-BOOK
-        ===================================================== */
-
-        #books {
-            position: relative;
-        }
-
-        .book-introduction {
-            max-width: 700px;
-
-            color: #94a3b8;
-
-            font-size: 18px;
-
-            margin-bottom: 45px;
-        }
-
-        .book-card {
-            position: relative;
-
-            overflow: hidden;
-
-            max-width: 900px;
-            min-height: 430px;
-
-            padding: 50px;
-
-            background: #0d0d0d;
-
-            border:
-                1px solid
-                rgba(245, 217, 139, 0.18);
-
-            border-radius: 20px;
-
-            transition:
-                transform 0.4s ease,
-                border-color 0.4s ease,
-                box-shadow 0.4s ease;
-        }
-
-        .book-card::before {
-            content: "";
-
-            position: absolute;
-
-            top: 0;
-            left: 0;
-
-            width: 100%;
-            height: 4px;
-
-            background:
-                linear-gradient(
-                    90deg,
-                    #c89b3c,
-                    #f5d98b,
-                    #c89b3c
-                );
-        }
-
-        .book-card::after {
-            content: "";
-
-            position: absolute;
-
-            width: 300px;
-            height: 300px;
-
-            border-radius: 50%;
-
-            background:
-                rgba(245, 217, 139, 0.035);
-
-            right: -120px;
-            bottom: -120px;
-        }
-
-        .book-card:hover {
-            transform: translateY(-8px);
-
-            border-color:
-                rgba(245, 217, 139, 0.40);
-
-            box-shadow:
-                0 25px 70px
-                rgba(0, 0, 0, 0.50);
-        }
-
-        .book-category {
-            font-size: 13px;
-
-            font-weight: 700;
-
-            letter-spacing: 2px;
-
-            text-transform: uppercase;
-
-            margin-bottom: 20px;
-
-            background:
-                linear-gradient(
-                    115deg,
-                    #a06e00,
-                    #d9ad38,
-                    #fff0a0,
-                    #d4a52b,
-                    #9a6800
-                );
-
-            background-size: 250% auto;
-
-            -webkit-background-clip: text;
-            background-clip: text;
-
-            -webkit-text-fill-color: transparent;
-
-            animation:
-                goldShine 6s linear infinite;
-        }
-
-        .book-card h3 {
-            font-size:
-                clamp(30px, 4vw, 44px);
-
-            line-height: 1.12;
-
-            max-width: 720px;
-
-            margin-bottom: 20px;
-        }
-
-        .book-card p {
-            color: #94a3b8;
-
-            max-width: 680px;
-
-            font-size: 18px;
-
-            margin-bottom: 32px;
-        }
-
-        .book-details {
-            display: flex;
-
-            align-items: center;
-
-            gap: 30px;
-
-            flex-wrap: wrap;
-        }
-
-        .price {
-            font-size: 30px;
-
-            font-weight: 800;
-
-            color: #ffffff;
-        }
-
-        .price small {
-            color: #94a3b8;
-
-            font-size: 14px;
-
-            font-weight: 400;
-        }
-
-
-        /* =====================================================
-           AREAS WE COVER
-        ===================================================== */
-
-        .categories {
-            display: grid;
-
-            grid-template-columns:
-                repeat(4, 1fr);
-
-            border-top:
-                1px solid
-                rgba(245, 217, 139, 0.18);
-
-            border-bottom:
-                1px solid
-                rgba(245, 217, 139, 0.18);
-        }
-
-        .category {
-            padding: 35px 22px;
-
-            border-right:
-                1px solid
-                rgba(245, 217, 139, 0.18);
-
-            transition:
-                background 0.3s ease,
-                transform 0.3s ease;
-        }
-
-        .category:last-child {
-            border-right: none;
-        }
-
-        .category:hover {
-            background:
-                rgba(245, 217, 139, 0.045);
-
-            transform: translateY(-3px);
-        }
-
-        .category-number {
-            font-size: 13px;
-
-            letter-spacing: 2px;
-
-            font-weight: 700;
-
-            margin-bottom: 12px;
-
-            background:
-                linear-gradient(
-                    115deg,
-                    #a06e00,
-                    #d9ad38,
-                    #fff0a0,
-                    #d4a52b,
-                    #9a6800
-                );
-
-            background-size: 250% auto;
-
-            -webkit-background-clip: text;
-            background-clip: text;
-
-            -webkit-text-fill-color: transparent;
-
-            animation:
-                goldShine 6s linear infinite;
-        }
-
-        .category h3 {
-            font-size: 20px;
-
-            margin-bottom: 6px;
-        }
-
-        .category p {
-            color: #64748b;
-
-            font-size: 15px;
-        }
-
-
-        /* =====================================================
-           ABOUT PREVIEW
-        ===================================================== */
-
-        .about-preview {
-            max-width: 800px;
-        }
-
-        .about-preview p {
-            color: #94a3b8;
-
-            font-size: 20px;
-
-            margin-bottom: 25px;
-        }
-
-        .text-link {
-            background:
-                linear-gradient(
-                    115deg,
-                    #a06e00,
-                    #d9ad38,
-                    #fff0a0,
-                    #d4a52b,
-                    #9a6800
-                );
-
-            background-size: 250% auto;
-
-            -webkit-background-clip: text;
-            background-clip: text;
-
-            -webkit-text-fill-color: transparent;
-
-            animation:
-                goldShine 6s linear infinite;
-
-            text-decoration: none;
-
-            font-weight: 700;
-
-            font-size: 17px;
-        }
-
-        .text-link:hover {
-            text-decoration: underline;
-        }
-
-
-        /* =====================================================
-           FOOTER
-        ===================================================== */
-
-        footer {
-            padding: 40px 6%;
-
-            background: #030303;
-
-            border-top:
-                1px solid
-                rgba(245, 217, 139, 0.15);
-
-            display: flex;
-
-            justify-content: space-between;
-
-            align-items: center;
-
-            flex-wrap: wrap;
-
-            gap: 20px;
-
-            color: #94a3b8;
-
-            font-size: 15px;
-        }
-
-        footer a {
-            color: #cbd5e1;
-
-            text-decoration: none;
-
-            margin-left: 25px;
-
-            transition:
-                color 0.3s ease;
-        }
-
-        footer a:hover {
-            color: #f5d98b;
-        }
-
-
-        /* =====================================================
-           TABLET
-        ===================================================== */
-
-        @media (max-width: 800px) {
-
-            header {
-                padding: 0 5%;
-                height: 75px;
-            }
-
-            .brand {
-                gap: 10px;
-            }
-
-            .brand-logo {
-                width: 52px;
-                height: 52px;
-            }
-
-            .brand-name {
-                font-size: 25px;
-            }
-
-            nav {
-                gap: 15px;
-            }
-
-            nav a {
-                font-size: 13px;
-            }
-
-            .hero {
-                min-height: 560px;
-                padding: 80px 5%;
-            }
-
-            .hero h1 {
-                font-size: 52px;
-                letter-spacing: -2px;
-            }
-
-            .hero p {
-                font-size: 18px;
-            }
-
-            section {
-                padding: 75px 5%;
-            }
-
-            .book-card {
-                padding: 35px;
-                min-height: auto;
-            }
-
-            .categories {
-                grid-template-columns:
-                    repeat(2, 1fr);
-            }
-
-            .category:nth-child(2) {
-                border-right: none;
-            }
-
-            .category {
-                border-bottom:
-                    1px solid
-                    rgba(245, 217, 139, 0.18);
-            }
-
-            footer {
-                padding: 30px 5%;
-
-                flex-direction: column;
-
-                align-items: flex-start;
-            }
-
-            footer a {
-                margin-left: 0;
-                margin-right: 18px;
-            }
-
-        }
-
-
-        /* =====================================================
-           MOBILE
-        ===================================================== */
-
-        @media (max-width: 500px) {
-
-            header {
-                height: 70px;
-            }
-
-            .brand-logo {
-                width: 43px;
-                height: 43px;
-            }
-
-            .brand-name {
-                font-size: 20px;
-                letter-spacing: 0.5px;
-            }
-
-            nav {
-                gap: 9px;
-            }
-
-            nav a {
-                font-size: 10px;
-            }
-
-            .hero h1 {
-                font-size: 43px;
-            }
-
-            .book-details {
-                flex-direction: column;
-                align-items: flex-start;
-            }
-
-            .categories {
-                grid-template-columns: 1fr;
-            }
-
-            .category {
-                border-right: none;
-            }
-
-        }
-
-    </style>
-
+    <script defer src="store.js"></script>
 </head>
 
-
-<body>
-
+<body class="index">
 
     <!-- =====================================================
          HEADER
     ===================================================== -->
 
-    <header>
-
-        <!-- BRAND -->
-
-        <a href="index.html" class="brand">
-
-            <img
-                src="PP_black Backgrund.png"
-                alt="Principia Press Logo"
-                class="brand-logo"
-            >
-
-            <span class="brand-name">
-                Principia Press
-            </span>
-
-        </a>
-
-
-        <!-- NAVIGATION -->
-
-        <nav>
-
-            <a
-                href="index.html"
-                class="active"
-            >
-                Home
-            </a>
-
-            <a href="ebooks.html">
-                E-Books
-            </a>
-
-            <a href="about.html">
-                About
-            </a>
-
-            <a href="contact.html">
-                Contact
-            </a>
-
-        </nav>
-
-    </header>
-
+    <header><div class="bar">
+    <a href="index.html" class="brand"><img src="pp.png" alt="">Principia Press</a>
+    <nav aria-label="Main"><a href="index.html" aria-current="page">Home</a><a href="ebooks.html">E-Books</a><a href="#services">Services</a> <a href="about.html">About</a><a href="contact.html">Contact</a></nav>
+    <form class="store-search" role="search" action="ebooks.html">
+        <input type="search" name="q" aria-label="Search e-books" placeholder="Search e-books">
+        <button aria-label="Search"><svg width="19" height="19" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg></button>
+    </form>
+</div></header>
 
     <!-- =====================================================
          MAIN
     ===================================================== -->
 
     <main>
-
 
         <!-- =================================================
              HERO
@@ -1157,7 +65,6 @@
                     Independent Technical Publishing
                 </div>
 
-
                 <h1>
 
                     Technical Knowledge.
@@ -1170,7 +77,6 @@
 
                 </h1>
 
-
                 <p>
 
                     Practical technical resources for Electronics,
@@ -1181,18 +87,28 @@
 
                 </p>
 
-
                 <a
-                    href="#books"
+                    href="ebooks.html"
                     class="button"
                 >
                     Explore E-Books →
                 </a>
+                <a class="service-link" href="#services">Our services ↗</a>
 
             </div>
 
+        <section class="spotlight" aria-label="Featured e-books">
+            <div class="spot-head"><strong>Featured e-book</strong><span id="position">01 / 06</span></div>
+            <a id="spot-link" href="de-5-days.html">
+                <img src="./DE 5 Days.png" alt="">
+                <span aria-live="polite">Digital Electronics in 5 Days</span><strong class="book-price">₹29</strong>
+            </a>
+            <div class="spot-controls" hidden>
+                <button aria-label="Previous book">←</button>
+                <button aria-label="Next book">→</button>
+            </div>
         </section>
-
+</section>
 
 <!-- =================================================
      FEATURED E-BOOKS
@@ -1214,40 +130,60 @@
         Explore practical technical publications from Principia Press.
     </p>
 
-    <div class="book-card">
-
-        <div class="book-category">
-            Our E-Books
-        </div>
-
-        <h3>
-            Featured Publications
-        </h3>
-
-        <p>
-            Digital Electronics in 5 Days<br>
-            Physical Design in 7 Days<br>
-            200+ Digital Electronics Questions<br>
-            RTL Design 100 FAQs for Interview Prep<br>
-            Design &amp; Verification Interview Questions
-        </p>
-
-        <div class="book-details">
-
-            <a
-                href="ebooks.html"
-                class="button"
-            >
-                View All E-Books →
-            </a>
-
-        </div>
-
+    <a class="text-link all" href="ebooks.html">View All E-Books →</a>
+    <div class="shelf">
+    <a href="de-5-days.html"><div class="book-cover"><img src="./DE 5 Days.png" alt="" loading="lazy"></div>
+        <h3>Digital Electronics in 5 Days<span aria-hidden="true">↗</span></h3><strong class="book-price">₹29</strong></a>
+    <a href="physical-design-7-days.html"><div class="book-cover"><img src="./7 Days of PD.png" alt="" loading="lazy"></div>
+        <h3>Physical Design in 7 Days<span aria-hidden="true">↗</span></h3><strong class="book-price">₹49</strong></a>
+    <a href="de-faqs.html"><div class="book-cover"><img src="./200_FAQs_DE.png" alt="" loading="lazy"></div>
+        <h3>200+ Digital Electronics Questions<span aria-hidden="true">↗</span></h3><strong class="book-price">₹59</strong></a>
+    <a href="rtl-design.html"><div class="book-cover"><img src="./RTL_Design_100.png" alt="" loading="lazy"></div>
+        <h3>RTL Design 100 FAQs for Interview Prep<span aria-hidden="true">↗</span></h3><strong class="book-price">₹49</strong></a>
+    <a href="design-verification.html"><div class="book-cover"><img src="./DV_100_Qns.png" alt="" loading="lazy"></div>
+        <h3>Design & Verification Interview Questions<span aria-hidden="true">↗</span></h3><strong class="book-price">₹49</strong></a>
+    <a href="dv-theory.html"><div class="book-cover"><img src="./dv_theory.png" alt="" loading="lazy"></div>
+        <h3>Design Verification Theory<span aria-hidden="true">↗</span></h3><strong class="book-price">₹29</strong></a>
     </div>
-
 </section>
 
-
+        <section id="services" aria-labelledby="service-heading">
+            <div class="service-intro">
+                <div>
+                    <div class="section-label">Our services</div>
+                    <h2 id="service-heading">Web design, publishing <span>and editing.</span></h2>
+                </div>
+                <div class="service-art">
+                    <img src="publishing-studio.png" width="200" height="100" alt="">
+                </div>
+            </div>
+            <div class="services-grid">
+                <article>
+                    <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M3 4h18v16H3z M3 9h18 M6 6.5h.1 M9 6.5h.1 M10 12l-3 2.5 3 2.5 M14 12l3 2.5-3 2.5"/></svg>
+                    <h3>Website development</h3>
+                    <p>We design and build responsive websites for businesses, portfolios and online stores. Tell us what visitors should be able to do.</p>
+                    <a class="text-link" aria-label="Enquire about website development" href="mailto:principiapressofficial@gmail.com?subject=Enquiry%20about%20website%20development">Enquire now ↗</a>
+                </article>
+                <article>
+                    <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14 M5 9h4 M5 12h4 M15 9h4 M15 12h4"/></svg>
+                    <h3>Custom e-book templates</h3>
+                    <p>We design reusable covers, chapter layouts and page styles to match your brand. Share a sample chapter and your preferred format.</p>
+                    <a class="text-link" aria-label="Enquire about custom e-book templates" href="mailto:principiapressofficial@gmail.com?subject=Enquiry%20about%20custom%20e-book%20templates">Enquire now ↗</a>
+                </article>
+                <article>
+                    <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M5 2h9l5 5v15H5z M14 2v6h5 M8 12h8 M8 16h6"/></svg>
+                    <h3>Low-cost documentation</h3>
+                    <p>We organize and format project reports, technical manuals and guides at affordable rates. Send your page count and deadline for a quote.</p>
+                    <a class="text-link" aria-label="Enquire about low-cost documentation" href="mailto:principiapressofficial@gmail.com?subject=Enquiry%20about%20low-cost%20documentation">Enquire now ↗</a>
+                </article>
+                <article>
+                    <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 4H4v17h16v-8 M9 15l1-4 9-9 3 3-9 9z M16 5l3 3"/></svg>
+                    <h3>Thesis editing and plagiarism reduction</h3>
+                    <p>We help you revise AI-assisted passages in your own voice, identify uncited material and correct quotations and references.</p>
+                    <a class="text-link" aria-label="Enquire about thesis editing and plagiarism reduction" href="mailto:principiapressofficial@gmail.com?subject=Enquiry%20about%20thesis%20editing%20and%20plagiarism%20reduction">Enquire now ↗</a>
+                </article>
+            </div>
+        </section>
 
         <!-- =================================================
              AREAS WE COVER
@@ -1259,7 +195,6 @@
                 Areas of Focus
             </div>
 
-
             <h2 class="section-title">
 
                 Engineering knowledge,
@@ -1270,9 +205,7 @@
 
             </h2>
 
-
             <div class="categories">
-
 
                 <div class="category">
 
@@ -1291,7 +224,6 @@
 
                 </div>
 
-
                 <div class="category">
 
                     <div class="category-number">
@@ -1308,7 +240,6 @@
                     </p>
 
                 </div>
-
 
                 <div class="category">
 
@@ -1327,7 +258,6 @@
 
                 </div>
 
-
                 <div class="category">
 
                     <div class="category-number">
@@ -1345,12 +275,9 @@
 
                 </div>
 
-
             </div>
 
         </section>
-
-
 
         <!-- =================================================
              ABOUT PREVIEW
@@ -1364,7 +291,6 @@
                     About Principia Press
                 </div>
 
-
                 <h2 class="section-title">
 
                     Technical ideas,
@@ -1375,7 +301,6 @@
 
                 </h2>
 
-
                 <p>
 
                     Principia Press is an independent technical
@@ -1385,7 +310,6 @@
 
                 </p>
 
-
                 <p>
 
                     Our resources focus on Electronics and
@@ -1393,7 +317,6 @@
                     Digital Electronics, VLSI, FPGA and RTL Design.
 
                 </p>
-
 
                 <a
                     href="about.html"
@@ -1406,48 +329,16 @@
 
         </section>
 
-
     </main>
-
-
 
     <!-- =====================================================
          FOOTER
     ===================================================== -->
 
-    <footer>
-
-        <div>
-            © 2026 Principia Press
-        </div>
-
-
-        <div>
-
-            <a href="index.html">
-                Home
-            </a>
-
-            <a href="ebooks.html">
-                E-Books
-            </a>
-
-            <a href="about.html">
-                About
-            </a>
-
-            <a href="contact.html">
-                Contact
-            </a>
-
-            <a href="privacy.html">
-                Privacy
-            </a>
-
-        </div>
-
-    </footer>
-
+    <footer><div>© 2026 Principia Press</div>
+    <div><a href="index.html">Home</a><a href="ebooks.html">E-Books</a><a href="#services">Services</a> <a href="about.html">About</a><a href="contact.html">Contact</a>
+    <a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms &amp; Conditions</a><a href="refund.html">Refund Policy</a></div>
+</footer>
 
 </body>
 
