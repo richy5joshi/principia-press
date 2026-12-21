@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://richy5joshi.github.io/principia-press/sitemap.xml
+Sitemap: https://principiapress.in/sitemap.xml
