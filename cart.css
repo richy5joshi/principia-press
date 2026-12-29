@@ -1,0 +1,32 @@
+#pp-open,.pp-add,#pp-cart .pp-pay{
+  background:#103c31;color:white;font:600 15px/1.35 "Segoe UI",sans-serif;
+  padding:13px 20px;border:0;border-radius:12px;cursor:pointer;text-decoration:none;
+}
+#pp-open{position:fixed;right:20px;bottom:calc(18px + env(safe-area-inset-bottom));z-index:50;box-shadow:0 6px 24px #102f2936;border-radius:28px;background:#c9fa78;color:#102f29;border:1px solid #799b4a}
+.pp-add{flex:1 1 auto;min-height:44px}
+.pp-add:hover,#pp-cart .pp-pay:hover{background:#137854}
+#pp-cart{margin:0 0 0 auto;width:min(100%,460px);height:100dvh;max-height:none;max-width:none;border:none;background:#fafaf4;color:#102f29;padding:clamp(18px,4vw,32px);overscroll-behavior:contain;font:16px/1.5 "Segoe UI",sans-serif;text-align:left}
+#pp-cart::backdrop{background:#021d17a3}
+body:has(#pp-cart[open]){overflow:hidden}
+#pp-cart h2{font: bold 38px Georgia,serif;letter-spacing:-1px;margin:30px 0 8px}
+#pp-cart p{margin:6px 0 20px;color:#53635e;font-size:15px}
+#pp-cart .pp-line:not([hidden]){display:flex;align-items:center;justify-content:space-between;font:600 21px Georgia,serif}
+#pp-cart button:not(.pp-pay){background:none;border:0;color:#137854;cursor:pointer;padding:8px 0;text-decoration:underline;font:inherit}
+#pp-cart .pp-line button{font-size:30px;width:42px;text-decoration:none}
+.pp-item{display:grid;align-items:center;grid-template-columns:55px 1fr auto;gap:16px;padding:18px 0;border-top:1px solid #dce3d9}
+.pp-item img{width:55px;height:auto}
+#pp-cart .pp-sum{padding:20px 0;border-top:1px solid #dce3d9;font:700 23px "Segoe UI",sans-serif}
+#pp-cart .pp-pay{display:block;width:100%;text-align:center;margin:10px 0}
+#pp-cart .pp-back{display:block;margin:12px auto}
+.pp-banner{background:#102f29;color:#fff;padding:6px 8px;font:600 13px/1.5 'Segoe UI',sans-serif;text-align:center}
+#pp-cart form label{display:block;margin:15px 0;font-size:15px;font-weight:600}
+#pp-cart input:not([type=checkbox]){font:16px/1.3 'Segoe UI',sans-serif;background:white;border:1px solid #a7b9af;padding:12px;border-radius:9px;width:100%;margin-top:5px;color:#102f29}
+#pp-cart input[type=checkbox]{accent-color:#137854}
+#pp-cart .pp-code{display:flex;gap:20px;margin-bottom:8px}
+#pp-cart form .pp-line{padding:15px 0;border-block:1px solid #bccabb}
+#pp-cart .pp-message{color:#135538;font-weight:600;margin-bottom:16px}
+#pp-cart [role=alert]{color:#992c1a}
+#pp-cart button:disabled{opacity:.6;cursor:not-allowed}
+#pp-cart pre{white-space:pre-wrap;overflow-wrap:anywhere;font:15px/1.6 'Segoe UI',sans-serif;background:#e6f1e1;border-radius:12px;padding:16px}
+
+.pp-offline{display:inline-block;padding:10px 12px;border-radius:10px;background:#eee;color:#424242;font:600 14px/1.4 system-ui;text-align:center}

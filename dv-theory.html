@@ -35,7 +35,7 @@
         "url": "https://principiapress.in/dv-theory.html",
         "priceCurrency": "INR",
         "price": "29",
-        "availability": "https://schema.org/InStock",
+        "availability": "https://schema.org/OutOfStock",
         "seller": {
           "@type": "Organization",
           "@id": "https://principiapress.in/#publisher",
@@ -72,6 +72,11 @@
 }
     </script>
   <link rel="stylesheet" href="press.css">
+<link rel="stylesheet" href="cart.css">
+<script defer src="catalog.js"></script>
+<script defer src="https://sdk.cashfree.com/js/v3/cashfree.js"></script>
+<script defer src="checkout.js"></script>
+<script defer src="cart.js"></script>
 </head>
 <body class="product">
   <header><div class="bar">
@@ -102,7 +107,7 @@
             <p class="byline">A Principia Press publication by <strong>Manohar Joshi Karumanchi</strong></p>
             <div class="facts"><span>Digital e-book</span><span>RTL & SystemVerilog</span><span>Verification fundamentals</span></div>
             <div class="actions">
-              <a class="btn btn-buy" href="https://payments.cashfree.com/forms/dv-theory" target="_blank" rel="noopener noreferrer">Buy Now <span aria-hidden="true">↗</span></a>
+              <span class="pp-offline" aria-disabled="true">Temporarily unavailable</span>
               <a class="btn btn-outline" href="ebooks.html">← View All E-Books</a>
             </div>
           </div>
@@ -153,7 +158,7 @@
 
       <section class="cta" aria-labelledby="cta-title">
         <div><p class="overline">Start learning</p><h2 id="cta-title">Build a stronger understanding of Design Verification.</h2><p>Explore the theory, strengthen your fundamentals and develop a foundation for further verification study.</p></div>
-        <div class="actions"><a class="btn btn-buy" href="https://payments.cashfree.com/forms/dv-theory" target="_blank" rel="noopener noreferrer">Buy Now <span aria-hidden="true">↗</span></a></div>
+        <div class="actions"><span class="pp-offline" aria-disabled="true">Temporarily unavailable</span></div>
       </section>
     </div>
   <section class="related"><h2>More to <span>explore.</span></h2><div><a href="design-verification.html"><img src="design-verification-interview.webp" width="900" height="1311" loading="lazy" alt=""><span>Design & Verification Interview Questions ↗<strong class="book-price">₹49</strong></span></a><a href="rtl-design.html"><img src="rtl-design-interview.webp" width="900" height="1350" loading="lazy" alt=""><span>RTL Design 100 FAQs for Interview Prep ↗<strong class="book-price">₹49</strong></span></a></div></section>
