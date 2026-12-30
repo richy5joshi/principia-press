@@ -46,6 +46,11 @@ if (toolbar) {
   const params = new URLSearchParams(location.search);
   query.value = params.get('q') || '';
   let topic = [...filters].some(b => b.dataset.filter === params.get('topic')) ? params.get('topic') : '0';
+  const order = toolbar.querySelector('#book-order');
+  const available = toolbar.querySelector('#available');
+  const grid = document.querySelector('.book-grid');
+  if (order && [...order.options].some(o => o.value === params.get('sort'))) order.value = params.get('sort');
+  if (available) available.checked = params.get('available') === '1';
   const key = 'principia-saved';
   let saved = new Set();
   let temporary = false;
@@ -69,15 +74,23 @@ if (toolbar) {
       render();
       if (card.hidden) filters[5].focus();
     };
-    return {card, id, text, save};
+    const price = Number(card.querySelector('.book-price').textContent.replace(/[^0-9.]/g,''));
+    return {card, id, text, save, title, price, offline: !!card.querySelector('.pp-offline')};
   });
 
+  function sortBooks() {
+    const by = order?.value;
+    const sorted = [...books];
+    if (by === 'title') sorted.sort((a,b)=>a.title.localeCompare(b.title,'en'));
+    if (by === 'low' || by === 'high') sorted.sort((a,b)=>(a.price-b.price)*(by==='low'?1:-1));
+    for (const book of sorted) grid.append(book.card);
+  }
   function render() {
     const words = query.value.trim().toLowerCase().split(/\s+/);
     let count = 0;
-    for (const {card, id, text, save} of books) {
+    for (const {card, id, text, save, offline} of books) {
       const match = topic === '0' || topic === card.dataset.topic || (topic === '5' && saved.has(id));
-      card.hidden = !match || !words.every(word => text.includes(word));
+      card.hidden = (available?.checked && offline) || !match || !words.every(word => text.includes(word));
       if (!card.hidden) count++;
       save.setAttribute('aria-pressed', String(saved.has(id)));
       save.title = saved.has(id) ? 'Remove from saved' : 'Save for later';
@@ -87,19 +100,27 @@ if (toolbar) {
     status.textContent = count ? count + (count === 1 ? ' e-book' : ' e-books')
       : topic === '5' && !saved.size ? 'Use the heart on a book to save it here.' : 'No matches. Try another title or topic.';
     if (temporary && saved.size) status.textContent += ' Saved for this page only.';
-    reset.hidden = topic === '0' && !query.value;
+    reset.hidden = topic === '0' && !query.value && !available?.checked && (!order || order.value === 'featured');
     const url = new URL(location.href);
     if (query.value) url.searchParams.set('q', query.value);
     else url.searchParams.delete('q');
     if (topic !== '0') url.searchParams.set('topic', topic);
     else url.searchParams.delete('topic');
+    if (available?.checked) url.searchParams.set('available','1');
+    else url.searchParams.delete('available');
+    if (order && order.value !== 'featured') url.searchParams.set('sort',order.value);
+    else url.searchParams.delete('sort');
+    toolbar.dispatchEvent(new Event('resultschange'));
     if (url.href !== location.href) history.replaceState(null, '', url);
   }
 
   filters.forEach(b => b.onclick = () => { topic = b.dataset.filter; render(); });
+  if (order) order.onchange = () => { sortBooks(); render(); };
+  if (available) available.onchange = render;
+  if (order) sortBooks();
   query.oninput = render;
   form.onsubmit = event => { event.preventDefault(); render(); query.blur(); };
-  reset.onclick = () => { query.value = ''; topic = '0'; render(); query.focus(); };
+  reset.onclick = () => { query.value = ''; topic = '0'; if (order) {order.value='featured'; available.checked=false; sortBooks();} render(); filters[0].focus(); };
   toolbar.hidden = false;
   render();
 }

@@ -313,6 +313,7 @@
     <strong class="pp-delivery">Delivery details</strong><div class="pp-contact"><label>Delivery email<input name="email" placeholder="you@example.com" required type="email" maxlength="254" autocomplete="email"></label>
     <label>Mobile number<input name="phone" placeholder="10 digits" required inputmode="numeric" pattern="[0-9]{10}" maxlength="10" autocomplete="tel-national"></label>
     </div><p>All your e-books will arrive in one email.</p>
+    <label style="display:flex;align-items:flex-start;gap:10px;color:#36534b;font:14px/1.4 Arial,sans-serif;cursor:pointer;margin:10px 0 14px"><input type="checkbox" name="newsletter" style="appearance:auto;flex:0 0 18px;width:18px;height:18px;min-height:18px;margin:1px 0;padding:0;accent-color:#103b34"><span>Email me new book releases and offers from Principia Press. <small style="display:block;font-size:13px">Optional. Unsubscribe anytime.</small></span></label>
     <button class="pp-pay" type="submit"></button>
     <div role="alert"></div><div class="pp-safe"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="12" rx="3"/><path d="M7 10V7a5 5 0 1 1 10 0v3m-5 5v2"/></svg> Secure checkout with Cashfree</div></div></form>`;
    const form=panel.querySelector('form'),f=form.elements;
@@ -349,7 +350,7 @@
    reset();if(inputCode)apply();
    form.onsubmit=async e=>{
      e.preventDefault();if(btn.disabled||active)return;
-     const data={...payload(),expected:due,email:f.email.value.trim(),phone:f.phone.value};
+     const data={...payload(),expected:due,email:f.email.value.trim(),phone:f.phone.value,newsletter:f.newsletter.checked};
      const lock=value=>{
        Array.from(f).forEach(control=>control.disabled=value);
        if(!value){update(due);offer.disabled=due<subtotal}

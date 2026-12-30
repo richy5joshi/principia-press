@@ -76,14 +76,14 @@
 }
     </script>
 
-    <link rel="stylesheet" href="press.css">
+    <link rel="stylesheet" href="press.css?v=3012c">
 
-    <script defer src="store.js"></script>
+    <script defer src="store.js?v=3012c"></script>
 <link rel="stylesheet" href="cart.css">
 <script defer src="catalog.js"></script>
 <script defer src="https://sdk.cashfree.com/js/v3/cashfree.js"></script>
-<script defer src="checkout.js"></script>
-<script defer src="cart.js"></script>
+<script defer src="checkout.js?v=3012c"></script>
+<script defer src="cart.js?v=3012c"></script>
 </head>
 
 <body class="ebooks">
@@ -116,6 +116,16 @@
 
     <div class="store-tools" hidden>
         <div class="filters" role="group" aria-label="Filter books"><button type="button" data-filter="0">All books</button> <button type="button" data-filter="1">Digital Electronics</button> <button type="button" data-filter="2">Physical Design</button> <button type="button" data-filter="3">RTL Design</button> <button type="button" data-filter="4">Design Verification</button> <button type="button" data-filter="5">Saved</button> </div>
+        <div class="browse-options">
+            <label><input type="checkbox" id="available"> Available now</label>
+            <select id="book-order" aria-label="Sort books">
+                <option value="featured">Featured first</option>
+                <option value="low">Price: low to high</option>
+                <option value="high">Price: high to low</option>
+                <option value="title">Title A&ndash;Z</option>
+            </select>
+            <button id="add-results" type="button" hidden></button>
+        </div>
         <div class="results"><span role="status"></span><button hidden type="button">Clear filters</button></div>
     </div>
     <div class="book-grid">

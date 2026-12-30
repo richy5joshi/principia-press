@@ -563,3 +563,18 @@ body #pp-cart .pp-payment .pp-check{border-radius:24px}
 @media(max-width:385px){body #pp-cart .ed-offer .ed-use:not(.pp-pay){float:none;margin:0 0 7px}}
 .ed-stack:has(+ #spot-link[href$="physical-design-7-days.html"]) img:first-child,
 .ed-stack:has(+ #spot-link[href$="rtl-design.html"]) img:last-child{content:url("digital-electronics-5-days.webp")}
+
+.ebooks .browse-options{display:flex;align-items:center;gap:12px 20px;flex-wrap:wrap;margin-top:16px;padding:14px 0;border-block:1px solid var(--line);font:600 14px 'Segoe UI',sans-serif}
+.browse-options label{display:flex;align-items:center;gap:8px;cursor:pointer;min-height:40px}
+.browse-options input{margin:0;width:18px;height:18px;accent-color:#103b34}
+.browse-options select,.browse-options button{font:inherit;cursor:pointer;border-radius:9px;min-height:44px;padding:8px 14px}
+.browse-options select{color:var(--ink);background:white;border:1px solid #bccbc4}
+.browse-options button{margin-left:auto;color:white;background:#103b34;padding-inline:20px}
+.browse-options button:hover{background:#19594c}
+.browse-options :focus-visible{outline:3px solid #bd872b;outline-offset:3px}
+@media(max-width:670px){
+ .ebooks .browse-options{gap:8px;justify-content:space-between}
+ .browse-options select{padding-inline:6px;max-width:100%}
+ .browse-options button{width:100%}
+ .ebooks .filters{flex-wrap:wrap;overflow:visible}
+}

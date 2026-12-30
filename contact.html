@@ -46,13 +46,13 @@
 }
     </script>
 
-    <link rel="stylesheet" href="press.css">
+    <link rel="stylesheet" href="press.css?v=3012c">
 
 <link rel="stylesheet" href="cart.css">
 <script defer src="catalog.js"></script>
 <script defer src="https://sdk.cashfree.com/js/v3/cashfree.js"></script>
-<script defer src="checkout.js"></script>
-<script defer src="cart.js"></script>
+<script defer src="checkout.js?v=3012c"></script>
+<script defer src="cart.js?v=3012c"></script>
 </head>
 
 <body class="contact">
@@ -112,6 +112,47 @@
 ===================================================== -->
 
 <main class="content">
+<section id="recover" aria-labelledby="recover-heading">
+<style>
+#recover{padding:clamp(16px,4vw,36px);background:#f5f4eb;border:1px solid #d4dbd2;border-radius:16px;margin:24px auto;max-width:750px;scroll-margin-top:120px;color:#103b34}
+#recover h2{font:normal 32px Georgia,serif;margin:0 0 12px}
+#recover label,#recover summary{display:block;font-weight:600;margin-top:14px}
+#recover input{background:white;color:#103b34;display:block;margin-top:6px;padding:12px;font:16px Arial;width:100%;border:1px solid #869c92;border-radius:8px}
+#recover button{margin:16px 0;border-radius:10px;color:white;background:#103b34;padding:13px 18px;cursor:pointer}
+#recover button:disabled{opacity:.65}
+#recover a{text-decoration:underline}
+#recover summary{display:list-item;cursor:pointer}
+</style>
+<h2 id="recover-heading">Missing your e-books?</h2>
+<p>Request a copy of your cart receipt and book links. We send it only to the original delivery address.</p>
+<form id="copy-order" method="post" action="https://vrbprgiabkrmiknzyjyt.supabase.co/functions/v1/pp-cart/recover">
+<label>Order ID<input required name="order" placeholder="pp_…" pattern="pp_[a-f0-9]{32}" maxlength="35" autocapitalize="none" spellcheck="false"></label>
+<label>Delivery email<input required name="email" type="email" autocomplete="email" maxlength="254"></label>
+<button type="submit">Resend my books</button>
+<p role="status"></p>
+</form>
+<details><summary>Where is my order ID?</summary>Look for the number starting with pp_ on the confirmation screen or in your original receipt. If you paid through an older payment link, <a href="mailto:principiapressofficial@gmail.com?subject=Order%20help">email support</a> with your payment reference.</details>
+<details><summary>Paid but no email?</summary>Check your spam folder and search for Principia Press. If your payment is pending, avoid paying again. <a href="mailto:principiapressofficial@gmail.com?subject=Missing%20receipt">Contact support</a> with your order ID if the email is still missing. Never send a PIN or OTP.</details>
+<details><summary>Want new releases and sale updates?</summary><a href="mailto:principiapressofficial@gmail.com?subject=Newsletter%20request&amp;body=Please%20subscribe%20this%20email%20address%20to%20Principia%20Press%20book%20launches%20and%20offers.">Request the newsletter by email</a>. Subscription requests are reviewed manually.</details>
+<script>
+(()=>{
+ const form=document.getElementById('copy-order'), button=form.querySelector('button'), status=form.querySelector('[role=status]');
+ form.onsubmit=async e=>{
+   e.preventDefault();
+   if(button.disabled)return;
+   button.disabled=true;
+   status.textContent='Checking your request…';
+   try{
+     const r=await fetch(form.action,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({id:form.elements.order.value.trim(),email:form.elements.email.value.trim()}),signal:AbortSignal.timeout(15000)});
+     if(r.status!==202)throw Error();
+     status.textContent='If the details match a completed order, check the original inbox and spam folder. Repeat requests may be combined.';
+     form.reset();
+   }catch{status.textContent='We could not process this request. Please try again or email support.';button.disabled=false}
+ };
+ form.oninput=()=>{if(status.textContent!=='Checking your request…'){button.disabled=false;status.textContent=''}};
+})();
+</script>
+</section>
 
     <!-- =================================================
          INTRODUCTION

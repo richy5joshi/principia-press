@@ -53,6 +53,29 @@
     link.replaceWith(button);
     buttons.push({button,id});
   }
+  const group = document.querySelector('#add-results');
+  function matches(){
+    return buttons.filter(({button,id})=>{
+      const card = button.closest('.book-card');
+      return card && !card.hidden && !selected.has(id);
+    });
+  }
+  function refreshGroup(){
+    if (!group) return;
+    const items = matches();
+    group.hidden = items.length < 2;
+    const total = items.reduce((sum,item)=>sum+books[item.id].price,0);
+    group.textContent = 'Add ' + items.length + ' books · ₹' + total;
+    group.title = items.map(({id})=>books[id].name).join(', ');
+  }
+  if (group) {
+    group.closest('.store-tools').addEventListener('resultschange',refreshGroup);
+    group.onclick = () => {
+      for (const {id} of matches()) selected.add(id);
+      save();
+      tray.showModal();
+    };
+  }
   function save(){
     try {localStorage.setItem(key,JSON.stringify([...selected]));}
     catch {temporary = true;}
@@ -61,6 +84,7 @@
   window.pressComplete=ids=>{ids.forEach(id=>selected.delete(id));save();};
   function render(){
     const ids = [...selected];
+    refreshGroup();
     count.textContent=String(ids.length);
     open.setAttribute('aria-label','Cart ('+ids.length+')');
     open.classList.toggle('has-items',ids.length>0);
@@ -90,7 +114,7 @@
     find('.pp-sum').hidden = !ids.length;
     const panel = find('#pp-checkout');
     const current=panel.querySelector('form');
-    const draft=current?{email:current.elements.email.value,phone:current.elements.phone.value,method:current.elements.payment.value}:null;
+    const draft=current?{email:current.elements.email.value,phone:current.elements.phone.value,newsletter:current.elements.newsletter?.checked,method:current.elements.payment.value}:null;
     panel.replaceChildren();
     if (!ids.length) {
       panel.innerHTML = '<a class="pp-pay" href="ebooks.html">Browse e-books</a>';
@@ -105,7 +129,7 @@
         const controls=panel.querySelector('form')?.elements;
         if(controls){
           controls.email.value=draft.email;controls.phone.value=draft.phone;
-          controls.payment.value=draft.method;
+          controls.payment.value=draft.method; if(controls.newsletter)controls.newsletter.checked=!!draft.newsletter;
           panel.querySelector('.pp-methods').dispatchEvent(new Event('change'));
         }
       }
