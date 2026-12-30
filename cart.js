@@ -14,7 +14,7 @@
   tray.setAttribute('aria-labelledby','pp-title');
   tray.innerHTML = `
     <div class="pp-line"><strong>Principia Press</strong><button type="button" aria-label="Close cart">×</button></div>
-    <h2 id="pp-title">Your cart</h2>
+    <h2 id="pp-title">Your order</h2>
     <p class="pp-status" role="status"></p>
     <div class="pp-list"></div>
     <div class="pp-line pp-sum"><b>Total</b><b id="pp-total"></b></div>
@@ -24,7 +24,13 @@
   open.id = 'pp-open';
   open.type = 'button';
   open.setAttribute('aria-haspopup','dialog');
-  document.body.append(open,tray);
+  const nav=document.querySelector('body > header .bar');
+  (nav||document.body).append(open);
+  document.body.append(tray);
+  const count=document.createElement('span');
+  count.className='ed-count';
+  open.append('Cart ',count);
+  open.setAttribute('aria-controls','pp-cart');
   const find = selector => tray.querySelector(selector);
   open.onclick = () => tray.showModal();
   find('button').onclick = find('.pp-back').onclick = () => tray.close();
@@ -55,7 +61,9 @@
   window.pressComplete=ids=>{ids.forEach(id=>selected.delete(id));save();};
   function render(){
     const ids = [...selected];
-    open.textContent = 'Cart ('+ids.length+')';
+    count.textContent=String(ids.length);
+    open.setAttribute('aria-label','Cart ('+ids.length+')');
+    open.classList.toggle('has-items',ids.length>0);
     buttons.forEach(({button,id}) => {
       button.textContent = selected.has(id) ? 'View cart' : 'Add to cart';
       button.setAttribute('aria-label',button.textContent+' · '+books[id].name);
@@ -81,6 +89,8 @@
     find('#pp-total').textContent = '₹'+total;
     find('.pp-sum').hidden = !ids.length;
     const panel = find('#pp-checkout');
+    const current=panel.querySelector('form');
+    const draft=current?{email:current.elements.email.value,phone:current.elements.phone.value,method:current.elements.payment.value}:null;
     panel.replaceChildren();
     if (!ids.length) {
       panel.innerHTML = '<a class="pp-pay" href="ebooks.html">Browse e-books</a>';
@@ -91,6 +101,14 @@
         purchased.forEach(id=>selected.delete(id));
         save();
       });
+      if(draft){
+        const controls=panel.querySelector('form')?.elements;
+        if(controls){
+          controls.email.value=draft.email;controls.phone.value=draft.phone;
+          controls.payment.value=draft.method;
+          panel.querySelector('.pp-methods').dispatchEvent(new Event('change'));
+        }
+      }
     } else {
       panel.innerHTML = '<p>Each title currently has its own Cashfree checkout.</p>';
       for(const id of ids) {

@@ -169,7 +169,7 @@
      check.disabled=false;
      if(result && ['sent','pending'].includes(result.state)){
        leave();
-       window.pressComplete(result.ids);
+       inputCode="";window.pressComplete(result.ids);
        report(result.state==='sent'?'Payment confirmed. Check your inbox for your e-books.':'Payment confirmed. Your email is pending. Please do not pay again.');
        return;
      }
@@ -302,7 +302,7 @@
    root.querySelector('.pp-sum b').textContent='Subtotal';
    panel.innerHTML=`<form>
     <div class="pp-code"><input name="coupon" aria-label="Coupon code" placeholder="Coupon code" maxlength="24"><button type="button">Apply</button></div>
-    <p><b>NEWYEAR20</b> · ₹20 off your cart<br>29 Dec, 2 PM to 31 Dec, 2 PM IST, 2026</p>
+    <p class="ed-offer"><button type="button" class="ed-use" aria-label="Use coupon NEWYEAR20">Use code</button><b>NEWYEAR20</b> · ₹20 off your cart<br>29 Dec, 2 PM to 31 Dec, 2 PM IST, 2026</p>
     <div role="status" class="pp-message"></div>
     <div class="pp-line"><b>Order total</b><b id="pp-due"></b></div>
     <div class="pp-details"><fieldset class="pp-methods"><legend>Payment method</legend>
@@ -310,8 +310,8 @@
       <label><input type="radio" name="payment" value="card"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="M2 10h20M6 15h4"/></svg><span>Credit or debit card<small>Visa, Mastercard or RuPay</small></span></label>
       <label><input type="radio" name="payment" value="other"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m2 9 10-6 10 6H2Zm3 3v6m7-6v6m7-6v6M2 21h20"/></svg><span>Other payment methods<small>Net banking and wallets</small></span></label>
     </fieldset>
-    <strong class="pp-delivery">Delivery details</strong><div class="pp-contact"><label>Delivery email<input name="email" placeholder="you@example.com" required type="email" maxlength="254" autocomplete="off"></label>
-    <label>Mobile number<input name="phone" placeholder="10 digits" required inputmode="numeric" pattern="[0-9]{10}" maxlength="10" autocomplete="off"></label>
+    <strong class="pp-delivery">Delivery details</strong><div class="pp-contact"><label>Delivery email<input name="email" placeholder="you@example.com" required type="email" maxlength="254" autocomplete="email"></label>
+    <label>Mobile number<input name="phone" placeholder="10 digits" required inputmode="numeric" pattern="[0-9]{10}" maxlength="10" autocomplete="tel-national"></label>
     </div><p>All your e-books will arrive in one email.</p>
     <button class="pp-pay" type="submit"></button>
     <div role="alert"></div><div class="pp-safe"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="12" rx="3"/><path d="M7 10V7a5 5 0 1 1 10 0v3m-5 5v2"/></svg> Secure checkout with Cashfree</div></div></form>`;
@@ -319,6 +319,8 @@
    const btn=form.querySelector('[type=submit]'),notice=form.querySelector('.pp-message'),error=form.querySelector('[role=alert]');
    const payload=()=>({ids,code:f.coupon.value.trim()});
    if(Date.now()>=Date.parse('2026-12-31T14:00:00+05:30'))form.querySelector('p').hidden=true;
+   const offer=form.querySelector('.ed-use');
+   offer.onclick=()=>{f.coupon.value='NEWYEAR20';apply()};
    f.coupon.value=inputCode;
    let version=0,due=subtotal;
    function update(total){
@@ -327,6 +329,7 @@
      btn.textContent=({upi:'Continue with UPI',card:'Enter card details',other:'More payment options'})[f.payment.value]+' · '+currency(total);
    }
    function reset(){
+     offer.disabled=false;offer.textContent='Use code';
      version++;inputCode=f.coupon.value;
      update(subtotal);btn.disabled=!!inputCode.trim();notice.textContent=btn.disabled?'Apply or clear your code to continue.':'';error.textContent='';
    }
@@ -335,6 +338,7 @@
      try{
        const q=await api('quote',payload());if(n!==version)return;
        notice.textContent=q.discount?'NEWYEAR20 applied · −₹20':'';
+       if(q.discount){offer.disabled=true;offer.textContent='Applied ✓'}
        update(q.total);btn.disabled=false;
      }catch(e){if(n===version)notice.textContent=e.message;}
    }
@@ -346,8 +350,12 @@
    form.onsubmit=async e=>{
      e.preventDefault();if(btn.disabled||active)return;
      const data={...payload(),expected:due,email:f.email.value.trim(),phone:f.phone.value};
-     const lock=value=>Array.from(f).forEach(control=>control.disabled=value);
+     const lock=value=>{
+       Array.from(f).forEach(control=>control.disabled=value);
+       if(!value){update(due);offer.disabled=due<subtotal}
+     };
      lock(true);error.textContent='';
+     btn.textContent='Preparing secure payment…';
      try{
        if(!window.Cashfree)throw Error('Payment options could not load. Please refresh.');
        const result=await api('orders',data);
