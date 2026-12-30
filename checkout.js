@@ -275,7 +275,7 @@
  let inputCode='';
  const returning=new URL(location.href).searchParams.get('order');
  if(returning && /^pp_[0-9a-f]{32}$/.test(returning)){
-   window.addEventListener('DOMContentLoaded',async()=>{
+   window.addEventListener('DOMContentLoaded',async()=>{await window.pressReady; await Promise.resolve();
      const dialog=document.getElementById('pp-cart');
      if(!dialog)return;
      const status=document.createElement('section');

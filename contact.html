@@ -49,10 +49,10 @@
     <link rel="stylesheet" href="press.css?v=3012c">
 
 <link rel="stylesheet" href="cart.css">
-<script defer src="catalog.js"></script>
+<script defer src="catalog.js?v=desk1"></script>
 <script defer src="https://sdk.cashfree.com/js/v3/cashfree.js"></script>
-<script defer src="checkout.js?v=3012c"></script>
-<script defer src="cart.js?v=3012c"></script>
+<script defer src="checkout.js?v=desk1"></script>
+<script defer src="cart.js?v=desk1"></script>
 </head>
 
 <body class="contact">
@@ -111,7 +111,17 @@
      MAIN CONTENT
 ===================================================== -->
 
-<main class="content">
+<main class="content"><section id="enquiry" style="max-width:740px;margin:26px auto;padding:24px;background:white;border:1px solid #d7dfd6;border-radius:16px;scroll-margin-top:120px">
+<h2>Send a request</h2><p>Ask about a book, a payment or a project. No account needed.</p>
+<form id="press-enquiry" method="post">
+<style>#press-enquiry label{display:block;margin:14px 0;font-weight:600}#press-enquiry :is(input,select,textarea){display:block;width:100%;margin-top:6px;padding:12px;border-radius:8px;border:1px solid #97aaa3;background:white;color:#163932;font:16px Arial}#press-enquiry button{padding:13px 24px;border-radius:8px;background:#103b34;color:#fff;margin:12px 0}</style>
+<label>What do you need?<select name="topic"><option>Book request</option><option>Website development</option><option>E-book templates</option><option>Documentation</option><option>Thesis editing</option><option>Payment help</option><option>Other</option></select></label>
+<label>Reply email<input required type="email" autocomplete="email" maxlength="254" name="email"></label>
+<label>Message<textarea required rows="4" minlength="10" maxlength="2500" name="message"></textarea></label>
+<input name="website" style="display:none" tabindex="-1" aria-hidden="true" autocomplete="off">
+<p>We use these details to respond to your request. Never include passwords, card numbers or OTPs.</p>
+<button type="submit">Send request</button><p role="status"></p></form></section>
+
 <section id="recover" aria-labelledby="recover-heading">
 <style>
 #recover{padding:clamp(16px,4vw,36px);background:#f5f4eb;border:1px solid #d4dbd2;border-radius:16px;margin:24px auto;max-width:750px;scroll-margin-top:120px;color:#103b34}

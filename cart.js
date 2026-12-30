@@ -1,3 +1,4 @@
+window.pressReady.then(()=>{
 (() => {
   const books = window.pressBooks;
   const key = 'principia.cart.v1';
@@ -40,8 +41,8 @@
     if(e.clientX < b.left || e.clientX > b.right || e.clientY < b.top || e.clientY > b.bottom) tray.close();
   };
   const buttons = [];
-  for (const link of document.querySelectorAll('a[href^="https://payments.cashfree.com/forms/"]')) {
-    const id = new URL(link.href).pathname.split('/').pop();
+  for (const link of document.querySelectorAll('[data-shop-id]')) {
+    const id = link.dataset.shopId;
     if (!Object.hasOwn(books,id)) continue;
     const button = document.createElement('button');
     button.className = 'pp-add';
@@ -149,3 +150,5 @@
   window.addEventListener('pageshow',()=>{if(!temporary){selected=read();render();}});
   render();
 })();
+
+});
