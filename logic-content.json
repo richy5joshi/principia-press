@@ -1,0 +1,246 @@
+{
+  "modules": [
+    {
+      "id": "logic-gates",
+      "title": "Logic Gates"
+    }
+  ],
+  "gates": [
+    {
+      "name": "AND",
+      "expression": "A · B",
+      "rule": "Both inputs must be high.",
+      "use": "A write-enable circuit accepts a write only when the chip is selected and write permission is high.",
+      "network": "A NAND stage feeds an inverter. Both nMOS switches must conduct to pull Z low."
+    },
+    {
+      "name": "OR",
+      "expression": "A + B",
+      "rule": "Either input, or both, can drive Y high.",
+      "use": "An interrupt line can combine two active-high requests. Either source can alert the processor.",
+      "network": "A NOR stage feeds an inverter. Either nMOS can pull Z low."
+    },
+    {
+      "name": "NOT",
+      "expression": "¬A",
+      "rule": "The output is the inverse of A.",
+      "use": "An inverter converts an active-high reset into an active-low reset.",
+      "network": "Low A turns the upper pMOS on. High A turns the lower nMOS on."
+    },
+    {
+      "name": "NAND",
+      "expression": "¬(A · B)",
+      "rule": "Only two high inputs produce a low output.",
+      "use": "NAND is universal. Tie its inputs together to make an inverter.",
+      "network": "Parallel pMOS devices can pull Y high. The series nMOS path needs both inputs high."
+    },
+    {
+      "name": "NOR",
+      "expression": "¬(A + B)",
+      "rule": "Y is high only when both inputs are low.",
+      "use": "A zero detector can use NOR to check that neither bit is set.",
+      "network": "Series pMOS devices need both inputs low. Either nMOS can pull Y low."
+    },
+    {
+      "name": "XOR",
+      "expression": "A ⊕ B",
+      "rule": "Different inputs produce a high output.",
+      "use": "A half adder uses XOR for its sum bit and AND for the carry.",
+      "network": "Two inverters supply Ā and B̅. Unequal inputs enable a pull-up branch. Equal inputs enable a pull-down branch."
+    },
+    {
+      "name": "XNOR",
+      "expression": "¬(A ⊕ B)",
+      "rule": "Matching inputs produce a high output.",
+      "use": "A comparator can use XNOR on each bit pair before combining equality signals with AND.",
+      "network": "Two inverters supply Ā and B̅. Equal inputs enable a pull-up branch. Unequal inputs enable a pull-down branch."
+    }
+  ],
+  "tasks": [
+    {
+      "title": "Trace the signal",
+      "kind": "predict",
+      "gate": "AND",
+      "bits": [
+        1,
+        0
+      ],
+      "after": "NOT",
+      "hint": "Start with the AND output.",
+      "why": "AND gives 0. The inverter turns it into 1."
+    },
+    {
+      "title": "Odd one out",
+      "kind": "table",
+      "gate": "XOR",
+      "hint": "Look for different bits.",
+      "why": "XOR is high for 01 and 10 only."
+    },
+    {
+      "title": "Find the missing gate",
+      "kind": "identify",
+      "gate": "NOR",
+      "hint": "Which gate inverts OR?",
+      "why": "NOR outputs 1 only for 00."
+    },
+    {
+      "title": "Enable a signal",
+      "kind": "build",
+      "inputs": [
+        "A",
+        "B"
+      ],
+      "outputs": [
+        "Y"
+      ],
+      "formula": "Y = A · ¬B",
+      "answer": [
+        "0",
+        "0",
+        "1",
+        "0"
+      ],
+      "min": 2,
+      "hint": "Invert B before combining it with A.",
+      "why": "A passes through only when B is low."
+    },
+    {
+      "title": "Universal NAND",
+      "kind": "build",
+      "inputs": [
+        "A",
+        "B"
+      ],
+      "outputs": [
+        "Y"
+      ],
+      "formula": "Y = A + B",
+      "only": "NAND",
+      "answer": [
+        "0",
+        "1",
+        "1",
+        "1"
+      ],
+      "min": 3,
+      "hint": "Tie both inputs of a NAND to the same source to invert it.",
+      "why": "By De Morgan’s law, ¬(¬A · ¬B) = A + B."
+    },
+    {
+      "title": "Universal NOR",
+      "kind": "build",
+      "inputs": [
+        "A",
+        "B"
+      ],
+      "outputs": [
+        "Y"
+      ],
+      "formula": "Y = A · B",
+      "only": "NOR",
+      "answer": [
+        "0",
+        "0",
+        "0",
+        "1"
+      ],
+      "min": 3,
+      "hint": "Create ¬A and ¬B using NOR gates.",
+      "why": "NOR of the inverted inputs gives AND."
+    },
+    {
+      "title": "Half adder",
+      "kind": "build",
+      "inputs": [
+        "A",
+        "B"
+      ],
+      "outputs": [
+        "Sum",
+        "Carry"
+      ],
+      "formula": "Add two bits. Drive Sum and Carry.",
+      "answer": [
+        "00",
+        "10",
+        "10",
+        "01"
+      ],
+      "min": 2,
+      "hint": "Sum is high for unequal bits. Carry needs two ones.",
+      "why": "Sum = A ⊕ B. Carry = A · B."
+    },
+    {
+      "title": "2 to 1 multiplexer",
+      "kind": "build",
+      "inputs": [
+        "A",
+        "B",
+        "S"
+      ],
+      "outputs": [
+        "Y"
+      ],
+      "formula": "Select A when S = 0, B when S = 1.",
+      "answer": [
+        "0",
+        "0",
+        "0",
+        "1",
+        "1",
+        "0",
+        "1",
+        "1"
+      ],
+      "min": 4,
+      "hint": "Use ¬S to enable A, and S to enable B. Merge the two paths.",
+      "why": "Y = (A · ¬S) + (B · S)."
+    },
+    {
+      "title": "2 to 4 decoder",
+      "kind": "build",
+      "inputs": [
+        "A",
+        "B"
+      ],
+      "outputs": [
+        "D0",
+        "D1",
+        "D2",
+        "D3"
+      ],
+      "formula": "AB is a binary number. Light only the matching LED, D0 to D3.",
+      "answer": [
+        "1000",
+        "0100",
+        "0010",
+        "0001"
+      ],
+      "min": 5,
+      "hint": "NOR gives D0 and AND gives D3. Use the unequal bits signal to separate D1 and D2.",
+      "why": "D0 = ¬(A + B), D3 = A · B. AND the XOR result with B for D1 and with A for D2."
+    },
+    {
+      "title": "Cut the gate count",
+      "kind": "build",
+      "inputs": [
+        "A",
+        "B"
+      ],
+      "outputs": [
+        "Y"
+      ],
+      "formula": "Y = (¬A · B) + (A · ¬B)",
+      "answer": [
+        "0",
+        "1",
+        "1",
+        "0"
+      ],
+      "min": 1,
+      "limit": 1,
+      "hint": "Which single gate detects unequal inputs?",
+      "why": "One XOR replaces two inverters, two AND gates and one OR gate."
+    }
+  ]
+}

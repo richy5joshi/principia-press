@@ -1,3 +1,4 @@
+window.pressReady.then(()=>{
 const spotlight = document.querySelector('.spotlight');
 if (spotlight) {
   const shelf = [...document.querySelectorAll('.shelf a')];
@@ -134,3 +135,5 @@ if (artwork && 'IntersectionObserver' in window) {
   }, {threshold: .5});
   reveal.observe(artwork);
 }
+
+});

@@ -1,0 +1,106 @@
+#lab{margin-block:clamp(20px,3vw,44px);font-size:15px}
+#lab h1{font-size:clamp(30px,4.3vw,58px);margin-top:6px}
+#lab h2{font-size:clamp(22px,2vw,29px);margin:0;letter-spacing:-.035em}
+#lab p{margin:.6rem 0 0;max-width:none}
+#lab button,#lab select{font:600 14px/1.3 "Segoe UI",sans-serif;background:white;color:var(--ink);border:1px solid var(--line);border-radius:11px;padding:11px 16px;cursor:pointer;transition:background .18s,border-color .18s;max-width:100%}
+#lab button:hover,#lab select:hover{border-color:var(--green);background:var(--mint)}
+#lab button[aria-pressed=true],#lab .primary{background:var(--ink);color:var(--lime);border-color:var(--ink)}
+#lab :focus-visible{outline:3px solid #dd962d;outline-offset:2px}
+#lab button:disabled{opacity:.45;cursor:default}
+#lab [hidden]{display:none}
+.labtop,.modebar,#lab .between,.tools,#modes,#mos,.chips,.use{display:flex;align-items:center;gap:12px;justify-content:space-between}
+#lab #progress{border-radius:40px;background:var(--mint);color:#155338;white-space:nowrap}
+.modebar{margin:24px 0 20px;border-bottom:1px solid var(--line);padding-bottom:16px}
+#modes{gap:6px}
+#modes button,.chips button{display:flex;align-items:center;justify-content:center;gap:9px}
+#modes svg{width:19px}
+#lab #daily:before{content:"◷";margin-right:7px;font-size:16px}
+.chips{gap:7px;margin-bottom:14px}
+#lab .chips button{flex:1;padding:12px 0}
+.chips svg{width:38px;color:var(--green)}
+.chips [aria-pressed=true] svg{color:var(--lime)}
+.learning{display:grid;grid-template-columns:1.7fr 1fr;gap:16px}
+#lab section,#awards,.gridlab{padding:clamp(16px,2vw,28px);border-radius:22px;min-width:0}
+#lab .panel,#awards{color:var(--ink);background:#fff;border:1px solid var(--line);box-shadow:0 6px 18px #102f2906}
+.gridlab{color:#f4faf1;background:radial-gradient(#8fc8ae30 1px,transparent 1px) 0 0/18px 18px,#102f2c}
+#lab .gridlab p{color:#cde2d9;font-size:14px;margin:0}
+.learning section{display:flex;flex-direction:column;justify-content:space-between}
+#lab code{font:600 clamp(14px,1.5vw,20px) monospace;color:var(--lime);background:#ffffff0d;border-radius:10px;padding:6px 10px}
+#live svg{display:block;width:100%;max-height:258px;margin:8px auto;font:bold 20px monospace}
+.gridlab .high{color:#c9fa78;filter:drop-shadow(0 0 4px #aeff8044)}
+.gridlab .low{color:#9fc2bf}
+.gridlab .open{color:#668583}
+.socket,.component,.lamp,.bubble{fill:#102f2c;stroke:currentColor;stroke-width:2}
+.high .socket,.high .lamp{fill:#c9fa78}
+.high .lamp{filter:drop-shadow(0 0 9px #c9fa7899)}
+.high .lamp+text,.high rect.socket+text{fill:#102f2c}
+.flow{color:white;stroke-dasharray:4 16;animation:trace 1s linear infinite;pointer-events:none}
+@keyframes trace{to{stroke-dashoffset:-40}}
+#lab .row{display:flex;width:100%;align-items:center;justify-content:space-around;text-align:center;font:600 16px monospace;padding:11px 0;border:0;border-top:1px solid #edf0ea;border-radius:0}
+.row>*{flex:1}
+#lab #table .row[aria-pressed=true]{background:var(--mint);color:var(--green);border-radius:8px}
+#table [role=status],#localnote,.actions span,#board p{font-size:13px;color:var(--mute);text-align:center}
+#table [role=status]{margin-top:12px;font-weight:600}
+#lab .use{margin:16px 0;background:var(--mint);padding:17px 22px;border-radius:14px;justify-content:start}
+.use strong{white-space:nowrap;color:var(--green)}
+#mos{margin:16px 0;justify-content:center;flex-wrap:wrap;padding:16px 4px}
+#mos svg{width:min(230px,45%);font:14px monospace}
+#lab .tools{flex-wrap:wrap;justify-content:start;gap:7px;margin:12px 0}
+#lab .tools button{padding:10px 14px}
+#lab .actions button{background:transparent;border-color:transparent;padding:9px;color:var(--green)}
+#lab .actions button:hover{background:var(--mint)}
+.actions span{margin-left:auto}
+#lab .sheet{overflow:auto;max-height:65vh;padding:0;overscroll-behavior:contain}
+.sheet svg{display:block;font:bold 16px monospace;user-select:none}
+.sheet [data-node]{cursor:grab;touch-action:none}
+.sheet .component{stroke:transparent}
+.sheet .chosen,.chosen .socket,.sheet .socket:hover{stroke:#ffc869;stroke-width:3}
+#lab [data-bit],[data-toggle],.hit,#lab summary{cursor:pointer}
+#lab .hit{fill:none;stroke:transparent;stroke-width:13}
+#lab circle.hit{fill:transparent;stroke:none}
+#lab [data-wire]:hover path:first-child{stroke:#ffc869}
+#lab .task h2{margin:16px 0 8px}
+#lab .task p{font-size:18px;color:var(--ink);margin-bottom:12px}
+.task small,#lab summary{color:var(--green);font-weight:bold}
+.task button{margin:3px}
+.task details{margin-top:12px}
+.quiz{max-width:420px}
+#lab .quiz .row{padding:4px}
+#lab #localnote{margin:24px 0}
+#awards{width:min(94%,445px)}
+#awards small{display:block;margin-top:16px}
+#awards::backdrop{background:#09262288}
+@media(max-width:900px){
+#lab{width:94%}
+#lab .chips button{flex-direction:column;gap:5px;font-size:12px}
+.learning{grid-template-columns:1.4fr 1fr}
+}
+@media(max-width:700px){
+.learning{grid-template-columns:1fr}
+#lab .eyebrow{font-size:10px;letter-spacing:.07em}
+#lab #progress{padding:9px 10px;font-size:13px}
+#lab .modebar{flex-wrap:wrap;gap:7px;margin:15px 0 10px;padding-bottom:8px}
+#modes{flex:1}
+#modes button{flex:1;padding:10px 5px;gap:4px;font-size:13px}
+#lab #daily{margin-left:auto;padding:6px 10px;font-size:12px}
+.chips{gap:3px}
+.chips svg{width:30px}
+#lab .chips button{font-size:clamp(9px,2.65vw,12px);padding:8px 0}
+#lab .use,.task .between{align-items:start;flex-direction:column;gap:4px}
+#lab .tools{gap:4px}
+#lab .tools button{padding:10px;font-size:13px}
+#lab .task select{width:100%}
+#lab .actions button{padding:9px 7px}
+#lab .sheet{max-height:52vh}
+}
+@media(prefers-reduced-motion:reduce){#lab *{animation:none;transition:none}}
+@media(max-width:555px){
+#lab .modebar{display:grid;grid-template-columns:1fr auto;gap:6px}
+#lab #modes button{white-space:nowrap;flex:auto;font-size:12px;padding:11px 4px}
+#lab #modes{gap:4px}
+#lab #daily{padding:11px 7px;font-size:0}
+#lab #daily:before{content:'◷ Daily';margin:0;font-size:12px}
+}
+@media(max-width:410px){#modes svg{display:none}}
+@media(max-width:350px){#lab .labtop h1{font-size:25px}}
+
