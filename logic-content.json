@@ -242,5 +242,132 @@
       "hint": "Which single gate detects unequal inputs?",
       "why": "One XOR replaces two inverters, two AND gates and one OR gate."
     }
+  ],
+  "rescue": [
+    {
+      "title": "Airlock",
+      "goal": "Open only when both keys are on and the alarm is off. C is the all-clear signal, high when the alarm is off.",
+      "keys": [
+        "AND",
+        "OR",
+        "XOR"
+      ],
+      "hint": "Try AND in socket 1. Then combine the result with C.",
+      "target": "00000001"
+    },
+    {
+      "title": "Backup power",
+      "goal": "Either source can supply power. C must enable the line.",
+      "keys": [
+        "AND",
+        "OR",
+        "XOR"
+      ],
+      "hint": "Try OR in socket 1. Then combine the result with C.",
+      "target": "00010101"
+    },
+    {
+      "title": "Fault detector",
+      "goal": "Sound the alarm when A and B differ, or when C reports a fault.",
+      "keys": [
+        "AND",
+        "OR",
+        "XOR",
+        "NOR"
+      ],
+      "hint": "Try XOR in socket 1. Then combine the result with C.",
+      "target": "01111101"
+    },
+    {
+      "title": "Parity beacon",
+      "goal": "Transmit 1 when an odd number of the three inputs are high.",
+      "keys": [
+        "OR",
+        "AND",
+        "XNOR",
+        "XOR"
+      ],
+      "hint": "Try XOR in socket 1. Then combine the result with C.",
+      "target": "01101001"
+    },
+    {
+      "title": "Cold start",
+      "goal": "Start only when A and B are both off and C is on.",
+      "keys": [
+        "AND",
+        "NAND",
+        "NOR",
+        "XOR",
+        "OR"
+      ],
+      "hint": "Try NOR in socket 1. Then combine the result with C.",
+      "target": "01000000"
+    },
+    {
+      "title": "Twin locks",
+      "goal": "Each pair needs at least one key. Both locks must open.",
+      "keys": [
+        "AND",
+        "OR",
+        "NOR",
+        "XOR"
+      ],
+      "hint": "Try OR in socket 1. Then check the lower pair.",
+      "target": "0000011101110111"
+    },
+    {
+      "title": "Collision alert",
+      "goal": "Raise an alert if either pair has both sensors active.",
+      "keys": [
+        "OR",
+        "XNOR",
+        "AND",
+        "NAND",
+        "XOR"
+      ],
+      "hint": "Try AND in socket 1. Then check the lower pair.",
+      "target": "0001000100011111"
+    },
+    {
+      "title": "Balance bridge",
+      "goal": "Light the bridge when A and B agree but C and D differ.",
+      "keys": [
+        "XOR",
+        "AND",
+        "OR",
+        "NOR",
+        "XNOR"
+      ],
+      "hint": "Try XNOR in socket 1. Then check the lower pair.",
+      "target": "0110000000000110"
+    },
+    {
+      "title": "Parity vault",
+      "goal": "Unlock when an even number of the four inputs are on, including zero.",
+      "keys": [
+        "XOR",
+        "NAND",
+        "AND",
+        "XNOR",
+        "OR",
+        "NOR"
+      ],
+      "hint": "Try XOR in socket 1. Then check the lower pair.",
+      "target": "1001011001101001"
+    },
+    {
+      "title": "Final relay",
+      "goal": "Power the relay when exactly one pair has two active sensors.",
+      "keys": [
+        "NOR",
+        "OR",
+        "NAND",
+        "XOR",
+        "AND",
+        "XNOR"
+      ],
+      "hint": "Try AND in socket 1. Then check the lower pair.",
+      "target": "0001000100011110"
+    }
   ]
 }
