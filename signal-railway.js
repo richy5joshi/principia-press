@@ -40,9 +40,95 @@ function scene(l,a,b,moving,reduce,fast=false){
  if(moving)out+=reduce?group(497,y(l.m,b),engine(a)):'<g>'+engine(a)+'<animateMotion path="'+path+'" dur="'+(fast?'.65s':'1.45s')+'"  rotate="auto" fill="freeze"/></g>'
  return out+'</svg>'
 }
+const guide=[
+ [
+  "Choose where one signal goes.",
+  "A doorbell can alert the upstairs or downstairs room. Your lever chooses which room gets the signal.",
+  "You steered one train toward one of two stations. The lever represents a control bit.",
+  "If you flip the lever, what changes?",
+  [
+   "The train’s destination",
+   "The number of trains"
+  ],
+  0,
+  "The same train follows the other path. The switch changes where it goes."
+ ],
+ [
+  "Choose one of two sources for a shared line.",
+  "Imagine two sensors sharing one processor input. Your switch decides which sensor the processor reads.",
+  "Each train represents a sensor. The single station represents the processor input.",
+  "Sensor A reads 0 and B reads 1. What reaches the processor when B is selected?",
+  [
+   "0",
+   "1"
+  ],
+  1,
+  "The selected value passes through unchanged. The other sensor waits."
+ ],
+ [
+  "Choose one of four sources with two switches.",
+  "A processor can read one of four registers through a shared data line. A register is a small storage location.",
+  "The pair switch chooses A/B or C/D. The position switch picks one register from that pair.",
+  "Which register is selected by the lower pair and the first position?",
+  [
+   "B",
+   "C",
+   "D"
+  ],
+  1,
+  "The lower pair is C and D. Its first register is C."
+ ],
+ [
+  "Send one signal to one of four destinations.",
+  "A controller can send a write pulse to one of four memory banks. Only the chosen bank should receive it.",
+  "Your train is the write pulse. Each station represents a memory bank.",
+  "Which banks should receive a write pulse addressed to Park?",
+  [
+   "All four banks",
+   "Only Park"
+  ],
+  1,
+  "The controller enables just the addressed bank so the other three keep their data."
+ ],
+ [
+  "Make the route change automatically when the source changes.",
+  "A controller can use a sensor ID to choose where a reading goes. Set a rule for each sensor before either train arrives.",
+  "The sensor reads A or B and looks up the destination you saved for that train.",
+  "A is mapped to Hill and B to Lake. B arrives first. Where does it go?",
+  [
+   "Lake",
+   "Hill"
+  ],
+  0,
+  "The ID selects the route. Arrival order does not change the saved rule."
+ ],
+ [
+  "Choose both a source and a destination.",
+  "Inside a chip, several units can share one data path. A transfer must pick who sends data and who receives it.",
+  "Your train controls select a sender. Your station controls select a receiver. The bridge is the shared data line.",
+  "Can two different trains use this single shared line at the same time?",
+  [
+   "Yes, if the stations differ",
+   "No, take turns"
+  ],
+  1,
+  "Both transfers need the same bridge. Send one value at a time or add another path."
+ ]
+]
 const phases=['Watch','Try','Puzzle','Discover','Challenge']
 export function railway(root,levels,state,reward,save){
  const progress=state.railway??={}
+ let response=null
+ function purpose(){
+ const [goal,why]=guide[i]
+ return '<div class="railgoal"><div><small>What you’ll learn</small><strong>'+(rush?'Choose a sender and receiver for each transfer.':goal)+'</strong></div><div><small>Why it matters</small>'+(rush?'The bridge is a shared data line. Practice selecting the right source and destination without mixing up their signals.':why)+'</div></div>'
+ }
+ function understanding(){
+ const [goal,,link,question,choices,correct,reason]=guide[i]
+ if(won&&!rush)return '<div class="railcheck"><strong>What you learned</strong><p>'+goal+' '+link+'</p></div>'
+ if(phase!==3||rush)return ''
+ return '<div class="railcheck"><small>Your route · '+label(settings)+'</small><p>'+link+'</p><strong>'+question+'</strong><div class="tools">'+choices.map((v,j)=>btn('answer'+j,v,'aria-pressed="'+(response===j)+'"')).join('')+'</div><p role="status">'+(response===null?'':response===correct?'Correct! '+reason:'Try again. '+reason)+'</p></div>'
+ }
  const ratings=state.railStars??={}
  let rush=false,score=0,strikes=0,streak=0,misses=0,usedHint=false,stars=0
  function beginRush(){
@@ -74,7 +160,7 @@ export function railway(root,levels,state,reward,save){
  const btn=(id,v,attr='')=>'<button data-train="'+id+'" '+attr+'>'+v+'</button>'
  const label=pair=>auto?'A → '+ports[pair[0]]+'  ·  B → '+ports[pair[1]]:'Train '+letters[pair[0]]+' → '+ports[pair[1]]
  function start(j){
- rush=false;misses=stars=0;usedHint=false;i=j;l=levels[i];auto=i===4;phase=ticket=sensor=earned=0
+ response=null;rush=false;misses=stars=0;usedHint=false;i=j;l=levels[i];auto=i===4;phase=ticket=sensor=earned=0
  settings=[0,0];feedback='';demo=practice=won=false;draw()
  }
  function control(k,n,name){
@@ -89,14 +175,15 @@ export function railway(root,levels,state,reward,save){
  const tasks=phase===0?l.demo:phase===1?l.tryIt:phase===3?l.reason:won?(rush?score+' points · '+ticket+' of 8 delivered': '★'.repeat(stars)+'☆'.repeat(3-stars)+' · '+misses+' wrong turns'):label(objective)
  let actions=''
  if(phase===0)actions=btn('demo',demo?'Replay':'▶ Watch train',demo?'':'class="primary"')+(demo?btn('advance','Try it →','class="primary"'):'')
- else if(phase===3)actions=btn('advance','Take the challenge →','class="primary"')
+ else if(phase===3&&response===guide[i][5])actions=btn('advance','Take the challenge →','class="primary"')
+ else if(phase===3)actions=''
  else if(won)actions=rush?btn('rush','Race again','class="primary"')+btn('lessons','Lessons'):btn('next',i===levels.length-1?'Play again':'Next station →','class="primary"')
  else actions=btn('run',auto?'Run both trains':'Dispatch train','class="primary"')+(phase===1&&practice?btn('advance','Start puzzle →','class="primary"'):'')+((phase===2||phase===4)&&i!==5?btn('hint','Hint'):'')
  if(phase===0)actions+=btn('advance','Skip demo')
  if(phase===0&&progress[i])actions+=btn('quick','Replay challenge')
  const interactive=phase!==0&&phase!==3&&!won
  const controls=auto?control(0,2,'Train A')+control(1,2,'Train B'):control(0,l.n,'Train')+control(1,l.m,'Station')
- root.innerHTML='<div class="rail"><div class="between"><h2>Signal Railway</h2>'+btn(rush?'lessons':'rush',rush?'Back to lessons':'⚡ Rush hour','class="rushbtn"')+'<select aria-label="Railway level">'+(rush?'<option selected disabled>Rush hour</option>':'')+''+each(levels.length,j=>'<option value="'+j+'" '+(!rush&&i===j?'selected':'')+'>'+(ratings[j]?'★'.repeat(ratings[j])+' ':progress[j]?'✓ ':'')+(j===5?'Boss':j+1)+' · '+levels[j].title+'</option>')+'</select></div>'+status()+'<div class="railgrid"><div class="gridlab"><div class="between"><strong>'+l.title+'</strong><small class="liveTrain">'+letters[a]+' → '+ports[b]+'</small></div><div class="scenery">'+scene(l,a,b,false,reduce)+'</div><div class="railkey"><span>● Selected track</span><span>'+ (auto?'Sensor reads train ID':'Departures → Arrivals')+'</span></div></div><section class="panel"><small>'+(rush?'RUSH HOUR':i===5?'BOSS':'LEVEL '+(i+1))+' &nbsp; / &nbsp; '+phases[phase].toUpperCase()+(phase===4&&!won?' '+(rush?ticket+1:ticket)+' of '+(l.tickets.length-(rush?0:1)):'')+'</small><h2>'+(won?(rush?(strikes>=3?'Out of lives':'All aboard!'):'Line complete'):phase===3?l.term:phase===0?'Watch the route':phase===1?'Your turn':'Route request')+'</h2><p class="order '+(interactive&&phase!==1?'ticket':'')+'">'+tasks+'</p>'+(interactive?'<div class="switches">'+controls+'</div>':'')+'<div class="tools">'+actions+'</div><p class="railfeedback" role="status">'+feedback+'</p></section></div></div>'
+ root.innerHTML='<div class="rail"><div class="between"><h2>Signal Railway</h2>'+btn(rush?'lessons':'rush',rush?'Back to lessons':'⚡ Rush hour','class="rushbtn"')+'<select aria-label="Railway level">'+(rush?'<option selected disabled>Rush hour</option>':'')+''+each(levels.length,j=>'<option value="'+j+'" '+(!rush&&i===j?'selected':'')+'>'+(ratings[j]?'★'.repeat(ratings[j])+' ':progress[j]?'✓ ':'')+(j===5?'Boss':j+1)+' · '+levels[j].title+'</option>')+'</select></div>'+(phase===0||rush?purpose():'')+status()+'<div class="railgrid"><div class="gridlab"><div class="between"><strong>'+l.title+'</strong><small class="liveTrain">'+letters[a]+' → '+ports[b]+'</small></div><div class="scenery">'+scene(l,a,b,false,reduce)+'</div><div class="railkey"><span>● Selected track</span><span>'+ (auto?'Sensor reads train ID':'Departures → Arrivals')+'</span></div></div><section class="panel"><small>'+(rush?'RUSH HOUR':i===5?'BOSS':'LEVEL '+(i+1))+' &nbsp; / &nbsp; '+phases[phase].toUpperCase()+(phase===4&&!won?' '+(rush?ticket+1:ticket)+' of '+(l.tickets.length-(rush?0:1)):'')+'</small><h2>'+(won?(rush?(strikes>=3?'Out of lives':'All aboard!'):'Line complete'):phase===3?l.term:phase===0?'Watch the route':phase===1?'Your turn':'Route request')+'</h2><p class="order '+(interactive&&phase!==1?'ticket':'')+'">'+tasks+'</p>'+understanding()+(interactive?'<div class="switches">'+controls+'</div>':'')+'<div class="tools">'+actions+'</div><p class="railfeedback" role="status">'+feedback+'</p></section></div></div>'
  $('.rail select').onchange=e=>{if(!busy)start(+e.target.value)}
  }
  async function dispatch(isDemo){
@@ -137,7 +224,7 @@ export function railway(root,levels,state,reward,save){
  else if(settings.some((v,k)=>v!==l.tickets[ticket][k])){
  misses++;feedback='You sent '+label(settings)+'. '+(i===5?'Check both junctions.':report())+' Please try again.'
  }else if(phase===2){
- phase=3;feedback='You chose the correct route.'
+ phase=3;response=null;feedback=''
  }else if(ticket<l.tickets.length-1){
  ticket++;feedback='Delivered! Here is the next request.'
  }else{
@@ -155,6 +242,7 @@ export function railway(root,levels,state,reward,save){
  if(act==='quick'){phase=4;ticket=1;settings=[0,0];draw();return}
  if(act==='run'||act==='demo')return dispatch(act==='demo')
  if(act==='next')return start((i+1)%levels.length)
+ if(act.startsWith('answer'))response=Number(act.slice(-1))
  if(act==='advance'){
  phase++
  if(phase===2||phase===4){ticket=phase===2?0:1;settings=[0,0];sensor=0

@@ -216,3 +216,12 @@
 #lab .railgrid .tools{margin:9px 0 0}
 #lab .rail .switches{margin-top:9px}
 }
+.railgoal{display:grid;grid-template-columns:2fr 3fr;gap:16px;background:#e4f1e6;padding:16px 20px;border-radius:16px;margin-top:14px;align-items:center;font-size:15px;line-height:1.45}
+.railgoal small,.railcheck small{display:block;font-weight:700;color:#17614c;text-transform:uppercase;letter-spacing:.075em;font-size:11px;margin-bottom:4px}
+.railgoal strong{font-size:18px;line-height:1.22;display:block}
+.railcheck{margin-top:14px;padding-top:12px;border-top:1px solid #dce3d9}
+.railcheck strong{display:block;line-height:1.4;margin-top:10px}
+#lab .railcheck p{margin:5px 0;font-size:14px}
+#lab .railcheck .tools button{flex:auto}
+#lab .railgrid{align-items:start}
+@media(max-width:740px){.railgoal{grid-template-columns:1fr;padding:12px 14px;gap:9px;font-size:14px}.railgoal strong{font-size:16px}}

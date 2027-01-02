@@ -1,4 +1,4 @@
-import {railway} from './signal-railway.js?v=2'
+import {railway} from './signal-railway.js?v=3'
 import {rescue} from './signal-rescue.js'
 import {gates,arity,logic,rows,cmos,grade} from './logic-engine.js'
 import {svg,group,symbol,txt,line,dot,signal,board} from './logic-board.js'
