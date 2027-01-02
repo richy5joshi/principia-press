@@ -191,3 +191,28 @@
 #lab .rail select{flex:1;min-width:170px;padding:8px}
 #lab .rail .between h2{font-size:21px}
 }
+
+#lab .rail .rushbtn{background:#ffedc2;border:1px solid #ebce92;color:#583d0a;margin-left:auto}
+#lab .railgrid .gridlab{background:#102f29;padding:14px;justify-content:center;gap:12px}
+#lab .railgrid .gridlab .between,.railkey{padding:0 7px}
+.scenery{border-radius:14px;overflow:hidden;border:1px solid #457965}
+#lab .rail .order.ticket{background:#fff3d9;border:1px dashed #b4995b;font-weight:700;font-size:clamp(16px,1.4vw,21px);text-align:center}
+#lab .railgrid .tools .primary{flex:1;padding:14px 12px}
+#lab .levers b{font-size:15px}
+#lab .levers button{min-height:64px}
+#lab .railfeedback:not(:empty){padding:11px 14px;background:#eef6ee;border-radius:11px}
+.dispatchstats{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:12px 16px;background:#143b35;color:white;border-radius:12px;margin:15px 0;font-size:14px}
+.dispatchstats b{color:var(--lime)}
+.dispatchstats span[aria-label]{color:#ffa699;letter-spacing:3px;font-size:19px}
+@media(max-width:600px){
+#lab .rail>.between select{flex-basis:100%}
+#lab .railgrid .gridlab{gap:7px;padding:9px}
+.dispatchstats{font-size:12px;padding:8px}
+#lab .rail .between{gap:7px}
+#lab .levers button{padding:8px}
+#lab .railgrid .panel{padding:14px}
+#lab .rail .order{margin:6px 0;padding:10px}
+#lab .railgrid h2{margin:6px 0}
+#lab .railgrid .tools{margin:9px 0 0}
+#lab .rail .switches{margin-top:9px}
+}

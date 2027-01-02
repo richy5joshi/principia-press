@@ -1,4 +1,4 @@
-import {railway} from './signal-railway.js'
+import {railway} from './signal-railway.js?v=2'
 import {rescue} from './signal-rescue.js'
 import {gates,arity,logic,rows,cmos,grade} from './logic-engine.js'
 import {svg,group,symbol,txt,line,dot,signal,board} from './logic-board.js'
@@ -128,9 +128,9 @@ async function init(){
  $('#daily').onclick=()=>{history.replaceState(null,'',location.pathname);daily=true;level=day()%data.tasks.length;mode='Challenge';render()}
  $('#progress').onclick=()=>{
  const g=gates.filter(t=>state.points[t]).length,c=data.tasks.filter((_,i)=>state.points['level'+i]).length
- const badges=[['Station master',Object.keys(state.railway||{}).length===data.railway.length,'Finish Signal Railway'],['Signal rescuer',Object.keys(state.rescue||{}).length===data.rescue.length,'Repair every relay'],['Signal explorer',g===7,'Try every gate'],['Circuit designer',Object.keys(state.best).length,'Solve a circuit'],['Minimalist',Object.values(state.best).includes(100),'Reach 100% efficiency'],['Daily solver',state.points['day'+day()],'Solve today’s challenge']]
+ const badges=[['Rush hour champion',state.points['rail-rush'],'Deliver eight trains in one run'],['Station master',Object.keys(state.railway||{}).length===data.railway.length,'Finish Signal Railway'],['Signal rescuer',Object.keys(state.rescue||{}).length===data.rescue.length,'Repair every relay'],['Signal explorer',g===7,'Try every gate'],['Circuit designer',Object.keys(state.best).length,'Solve a circuit'],['Minimalist',Object.values(state.best).includes(100),'Reach 100% efficiency'],['Daily solver',state.points['day'+day()],'Solve today’s challenge']]
  const a=$('#awards')
- a.innerHTML='<div class="between"><h2 id="awardTitle">'+xp()+' XP</h2><form method="dialog"><button>Close</button></form></div><p>'+g+'/7 gates explored · '+c+'/'+data.tasks.length+' levels solved · '+Object.values(state.rescue||{}).reduce((a,b)=>a+b,0)+'/30 rescue stars · '+Object.keys(state.railway||{}).length+'/6 railway levels</p>'+badges.map(([name,on,hint])=>'<p>'+(on?'✦ ':'○ ')+name+' · '+hint+'</p>').join('')+'<small>Explore a gate for 5 XP. Daily bonus +15 XP. Resets at midnight IST.</small>'
+ a.innerHTML='<div class="between"><h2 id="awardTitle">'+xp()+' XP</h2><form method="dialog"><button>Close</button></form></div><p>'+g+'/7 gates explored · '+c+'/'+data.tasks.length+' levels solved · '+Object.values(state.rescue||{}).reduce((a,b)=>a+b,0)+'/30 rescue stars · '+Object.keys(state.railway||{}).length+'/6 railway levels · '+Object.values(state.railStars||{}).reduce((a,b)=>a+b,0)+'/18 railway stars</p>'+badges.map(([name,on,hint])=>'<p>'+(on?'✦ ':'○ ')+name+' · '+hint+'</p>').join('')+'<small>Explore a gate for 5 XP. Daily bonus +15 XP. Resets at midnight IST.</small>'
  a.showModal()
  }
  render()
