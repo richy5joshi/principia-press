@@ -1,8 +1,9 @@
+import {railway} from './signal-railway.js'
 import {rescue} from './signal-rescue.js'
 import {gates,arity,logic,rows,cmos,grade} from './logic-engine.js'
 import {svg,group,symbol,txt,line,dot,signal,board} from './logic-board.js'
 const $=q=>document.querySelector('#lab '+q),work=$('#work'),key='pp.logic.v1'
-let state={points:{},boards:{},best:{}},mode=location.hash==='#rescue'?'Signal Rescue':'Learn',index=0,bits=[1,0],level=0,daily=false
+let state={points:{},boards:{},best:{}},mode=location.hash==='#railway'?'Signal Railway':location.hash==='#rescue'?'Signal Rescue':'Learn',index=0,bits=[1,0],level=0,daily=false
 try{state=JSON.parse(localStorage.getItem(key))||state}catch{}
 function save(){
  try{localStorage.setItem(key,JSON.stringify(state))}catch{$('#localnote').textContent='Storage unavailable. Progress lasts until you close this page.'}
@@ -16,8 +17,8 @@ function reward(id,n){
 }
 const day=()=>Math.floor((Date.now()+19800000)/86400000)
 const button=(text,attr='')=>'<button '+attr+'>'+text+'</button>'
-const titles=['Learn','Build','Challenge','Signal Rescue']
-const icons=['M12 6Q7 3 2 5V19Q7 17 12 20Q17 17 22 19V5Q17 3 12 6V20','M3 4H9V10H3ZM15 14H21V20H15ZM9 7H17V14M6 10V17H15','M6 4H18V9A6 6 0 0 1 6 9ZM6 6H2Q2 13 7 13M18 6H22Q22 13 17 13M12 15V20M7 21H17','M14 2L4 14H11L10 22L20 9H13Z']
+const titles=['Learn','Build','Challenge','Signal Rescue','Signal Railway']
+const icons=['M12 6Q7 3 2 5V19Q7 17 12 20Q17 17 22 19V5Q17 3 12 6V20','M3 4H9V10H3ZM15 14H21V20H15ZM9 7H17V14M6 10V17H15','M6 4H18V9A6 6 0 0 1 6 9ZM6 6H2Q2 13 7 13M18 6H22Q22 13 17 13M12 15V20M7 21H17','M14 2L4 14H11L10 22L20 9H13Z','M5 18H19V4H5ZM5 11H19M12 4V11M8 15H10M14 15H16M8 18L5 22M16 18L19 22']
 function transistor(t){
  const {stages,vars}=cmos(t,...bits)
  return stages.map(({up,down,out,label})=>{
@@ -115,20 +116,21 @@ function render(){
  if(mode==='Learn')learn()
  else if(mode==='Build'){work.innerHTML='<div id="board"></div>';mount()}
  else if(mode==='Signal Rescue')rescue(work,data.rescue,state,reward)
+ else if(mode==='Signal Railway')railway(work,data.railway,state,reward,save)
  else challenge()
 }
 let data
 async function init(){
- data=await (await fetch('./logic-content.json?v=rescue1')).json()
+ data=await (await fetch('./logic-content.json?v=rail1')).json()
  level=Math.max(0,data.tasks.findIndex((_,i)=>!state.points['level'+i]))
  reward('init',0)
- $('#modes').onclick=e=>{const b=e.target.closest('button');if(b){daily=false;mode=b.textContent;history.replaceState(null,'',mode==='Signal Rescue'?'#rescue':location.pathname);render()}}
+ $('#modes').onclick=e=>{const b=e.target.closest('button');if(b){daily=false;mode=b.textContent;history.replaceState(null,'',mode==='Signal Railway'?'#railway':mode==='Signal Rescue'?'#rescue':location.pathname);render()}}
  $('#daily').onclick=()=>{history.replaceState(null,'',location.pathname);daily=true;level=day()%data.tasks.length;mode='Challenge';render()}
  $('#progress').onclick=()=>{
  const g=gates.filter(t=>state.points[t]).length,c=data.tasks.filter((_,i)=>state.points['level'+i]).length
- const badges=[['Signal rescuer',Object.keys(state.rescue||{}).length===data.rescue.length,'Repair every relay'],['Signal explorer',g===7,'Try every gate'],['Circuit designer',Object.keys(state.best).length,'Solve a circuit'],['Minimalist',Object.values(state.best).includes(100),'Reach 100% efficiency'],['Daily solver',state.points['day'+day()],'Solve today’s challenge']]
+ const badges=[['Station master',Object.keys(state.railway||{}).length===data.railway.length,'Finish Signal Railway'],['Signal rescuer',Object.keys(state.rescue||{}).length===data.rescue.length,'Repair every relay'],['Signal explorer',g===7,'Try every gate'],['Circuit designer',Object.keys(state.best).length,'Solve a circuit'],['Minimalist',Object.values(state.best).includes(100),'Reach 100% efficiency'],['Daily solver',state.points['day'+day()],'Solve today’s challenge']]
  const a=$('#awards')
- a.innerHTML='<div class="between"><h2 id="awardTitle">'+xp()+' XP</h2><form method="dialog"><button>Close</button></form></div><p>'+g+'/7 gates explored · '+c+'/'+data.tasks.length+' levels solved · '+Object.values(state.rescue||{}).reduce((a,b)=>a+b,0)+'/30 rescue stars</p>'+badges.map(([name,on,hint])=>'<p>'+(on?'✦ ':'○ ')+name+' · '+hint+'</p>').join('')+'<small>Explore a gate for 5 XP. Daily bonus +15 XP. Resets at midnight IST.</small>'
+ a.innerHTML='<div class="between"><h2 id="awardTitle">'+xp()+' XP</h2><form method="dialog"><button>Close</button></form></div><p>'+g+'/7 gates explored · '+c+'/'+data.tasks.length+' levels solved · '+Object.values(state.rescue||{}).reduce((a,b)=>a+b,0)+'/30 rescue stars · '+Object.keys(state.railway||{}).length+'/6 railway levels</p>'+badges.map(([name,on,hint])=>'<p>'+(on?'✦ ':'○ ')+name+' · '+hint+'</p>').join('')+'<small>Explore a gate for 5 XP. Daily bonus +15 XP. Resets at midnight IST.</small>'
  a.showModal()
  }
  render()
